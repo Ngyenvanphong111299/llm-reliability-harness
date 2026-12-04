@@ -1,0 +1,519 @@
+{
+  "version": 2,
+  "cases": [
+    {
+      "id": "prod-001",
+      "task": "product_extraction",
+      "prompt": "Extract product JSON (sku, name, price_usd, category, in_stock). SKU: PROD-1 price: $12.00 product: \"Widget 1\" category: hardware in_stock: true",
+      "gold": {
+        "sku": "PROD-1",
+        "name": "Widget 1",
+        "price_usd": 12,
+        "category": "hardware",
+        "in_stock": true
+      }
+    },
+    {
+      "id": "prod-002",
+      "task": "product_extraction",
+      "prompt": "Item PROD-2 — Bolt Kit, USD 8.50, in stock, category: fasteners",
+      "gold": {
+        "sku": "PROD-2",
+        "name": "Bolt Kit",
+        "price_usd": 8.5,
+        "category": "fasteners",
+        "in_stock": true
+      }
+    },
+    {
+      "id": "prod-003",
+      "task": "product_extraction",
+      "prompt": "Extract product JSON. Messy listing:\nSKU=PROD-3\nprice €19.00 (use price_usd 20.50)\nname: Widget C\ncategory: hardware\nin_stock: false",
+      "gold": {
+        "sku": "PROD-3",
+        "name": "Widget C",
+        "price_usd": 20.5,
+        "category": "hardware",
+        "in_stock": false
+      }
+    },
+    {
+      "id": "prod-004",
+      "task": "product_extraction",
+      "prompt": "JSON-ish: {\"sku\":\"PROD-4\",\"name\":\"Gasket\",\"price_usd\":4.25,\"category\":\"parts\",\"in_stock\":true}",
+      "gold": {
+        "sku": "PROD-4",
+        "name": "Gasket",
+        "price_usd": 4.25,
+        "category": "parts",
+        "in_stock": true
+      }
+    },
+    {
+      "id": "prod-005",
+      "task": "product_extraction",
+      "prompt": "PROD-5 / Rubber Hose / $33 / hardware / available",
+      "gold": {
+        "sku": "PROD-5",
+        "name": "Rubber Hose",
+        "price_usd": 33,
+        "category": "hardware",
+        "in_stock": true
+      }
+    },
+    {
+      "id": "prod-006",
+      "task": "product_extraction",
+      "prompt": "SKU PROD-6, product: Valve, price $110.99, category: hardware, in_stock: false",
+      "gold": {
+        "sku": "PROD-6",
+        "name": "Valve",
+        "price_usd": 110.99,
+        "category": "hardware",
+        "in_stock": false
+      }
+    },
+    {
+      "id": "prod-007",
+      "task": "product_extraction",
+      "prompt": "Table row | PROD-7 | Clamp | $6.00 | tools | yes |",
+      "gold": {
+        "sku": "PROD-7",
+        "name": "Clamp",
+        "price_usd": 6,
+        "category": "tools",
+        "in_stock": true
+      }
+    },
+    {
+      "id": "prod-008",
+      "task": "product_extraction",
+      "prompt": "price: 15.50 USD, sku PROD-8, name \"Tape Roll\", category: hardware, in_stock: true",
+      "gold": {
+        "sku": "PROD-8",
+        "name": "Tape Roll",
+        "price_usd": 15.5,
+        "category": "hardware",
+        "in_stock": true
+      }
+    },
+    {
+      "id": "prod-009",
+      "task": "product_extraction",
+      "prompt": "PROD-9 Widget D price $0.99 (clearance) in_stock false category clearance",
+      "gold": {
+        "sku": "PROD-9",
+        "name": "Widget D",
+        "price_usd": 0.99,
+        "category": "clearance",
+        "in_stock": false
+      }
+    },
+    {
+      "id": "prod-010",
+      "task": "product_extraction",
+      "prompt": "PROD-10, Enamel Pin, price_usd 6.40, category gifts, in stock",
+      "gold": {
+        "sku": "PROD-10",
+        "name": "Enamel Pin",
+        "price_usd": 6.4,
+        "category": "gifts",
+        "in_stock": true
+      }
+    },
+    {
+      "id": "prod-011",
+      "task": "product_extraction",
+      "prompt": "PROD-11 — description only: Steel Bracket $22 — category: structural — stocked",
+      "gold": {
+        "sku": "PROD-11",
+        "name": "Steel Bracket",
+        "price_usd": 22,
+        "category": "structural",
+        "in_stock": true
+      }
+    },
+    {
+      "id": "prod-012",
+      "task": "product_extraction",
+      "prompt": "partial: sku PROD-12 name \"Cable\" price $3 category electrical in_stock true",
+      "gold": {
+        "sku": "PROD-12",
+        "name": "Cable",
+        "price_usd": 3,
+        "category": "electrical",
+        "in_stock": true
+      }
+    },
+    {
+      "id": "prod-013",
+      "task": "product_extraction",
+      "prompt": "PROD-13 / Washer Set / price $1.25 / fasteners / in_stock: true",
+      "gold": {
+        "sku": "PROD-13",
+        "name": "Washer Set",
+        "price_usd": 1.25,
+        "category": "fasteners",
+        "in_stock": true
+      }
+    },
+    {
+      "id": "prod-014",
+      "task": "product_extraction",
+      "prompt": "SKU:PROD-14 Product:\"Filter\" Price:$44 Category:parts Stock:no",
+      "gold": {
+        "sku": "PROD-14",
+        "name": "Filter",
+        "price_usd": 44,
+        "category": "parts",
+        "in_stock": false
+      }
+    },
+    {
+      "id": "prod-015",
+      "task": "product_extraction",
+      "prompt": "PROD-15 name Seal Kit $89.00 category hydraulics in_stock true",
+      "gold": {
+        "sku": "PROD-15",
+        "name": "Seal Kit",
+        "price_usd": 89,
+        "category": "hydraulics",
+        "in_stock": true
+      }
+    },
+    {
+      "id": "lead-001",
+      "task": "lead_research",
+      "prompt": "Extract lead research JSON: company_name, domain, industry, employee_range, confidence (low|medium|high), sources (array of https URL strings). Use only facts below.\ncompany_name: \"Northwind Traders\"\ndomain: northwind.example\nindustry: Retail\nemployee_range: 51-200\nconfidence: medium\nsources: [\"https://northwind.example/about\"]",
+      "gold": {
+        "company_name": "Northwind Traders",
+        "domain": "northwind.example",
+        "industry": "Retail",
+        "employee_range": "51-200",
+        "confidence": "medium",
+        "sources": [
+          "https://northwind.example/about"
+        ]
+      }
+    },
+    {
+      "id": "lead-002",
+      "task": "lead_research",
+      "prompt": "Extract lead research JSON: company_name, domain, industry, employee_range, confidence (low|medium|high), sources (array of https URL strings). Use only facts below.\ncompany_name: Contoso LLC\ndomain: contoso.io\nindustry: B2B SaaS\nemployee_range: 51-200\nconfidence: medium\nsources: [\"https://contoso.io/about\"]\nNote: ~120 employees",
+      "gold": {
+        "company_name": "Contoso LLC",
+        "domain": "contoso.io",
+        "industry": "B2B SaaS",
+        "employee_range": "51-200",
+        "confidence": "medium",
+        "sources": [
+          "https://contoso.io/about"
+        ]
+      }
+    },
+    {
+      "id": "lead-003",
+      "task": "lead_research",
+      "prompt": "Extract lead research JSON: company_name, domain, industry, employee_range, confidence (low|medium|high), sources (array of https URL strings). Use only facts below.\ncompany_name: ACME CORP\ndomain: acme.example\nindustry: manufacturing\nemployee_range: 201-500\nconfidence: low\nsources: [\"https://acme.example/notes\"]",
+      "gold": {
+        "company_name": "ACME CORP",
+        "domain": "acme.example",
+        "industry": "manufacturing",
+        "employee_range": "201-500",
+        "confidence": "low",
+        "sources": [
+          "https://acme.example/notes"
+        ]
+      }
+    },
+    {
+      "id": "lead-004",
+      "task": "lead_research",
+      "prompt": "Extract lead research JSON: company_name, domain, industry, employee_range, confidence (low|medium|high), sources (array of https URL strings). Use only facts below.\ncompany_name: Fabrikam\ndomain: fabrikam.test\nindustry: Logistics\nemployee_range: 51-200\nconfidence: high\nsources: [\"https://fabrikam.test/team\"]",
+      "gold": {
+        "company_name": "Fabrikam",
+        "domain": "fabrikam.test",
+        "industry": "Logistics",
+        "employee_range": "51-200",
+        "confidence": "high",
+        "sources": [
+          "https://fabrikam.test/team"
+        ]
+      }
+    },
+    {
+      "id": "lead-005",
+      "task": "lead_research",
+      "prompt": "Extract lead research JSON: company_name, domain, industry, employee_range, confidence (low|medium|high), sources (array of https URL strings). Use only facts below.\ncompany_name: Tailspin Toys\ndomain: tailspin.example\nindustry: Retail toys\nemployee_range: 11-50\nconfidence: medium\nsources: [\"https://tailspin.example/company\"]",
+      "gold": {
+        "company_name": "Tailspin Toys",
+        "domain": "tailspin.example",
+        "industry": "Retail toys",
+        "employee_range": "11-50",
+        "confidence": "medium",
+        "sources": [
+          "https://tailspin.example/company"
+        ]
+      }
+    },
+    {
+      "id": "lead-006",
+      "task": "lead_research",
+      "prompt": "Extract lead research JSON: company_name, domain, industry, employee_range, confidence (low|medium|high), sources (array of https URL strings). Use only facts below.\ncompany_name: Wide World Importers\ndomain: wide-world.example\nindustry: Import\nemployee_range: 501-1000\nconfidence: low\nsources: [\"https://wide-world.example/hr\"]",
+      "gold": {
+        "company_name": "Wide World Importers",
+        "domain": "wide-world.example",
+        "industry": "Import",
+        "employee_range": "501-1000",
+        "confidence": "low",
+        "sources": [
+          "https://wide-world.example/hr"
+        ]
+      }
+    },
+    {
+      "id": "lead-007",
+      "task": "lead_research",
+      "prompt": "Extract lead research JSON: company_name, domain, industry, employee_range, confidence (low|medium|high), sources (array of https URL strings). Use only facts below.\ncompany_name: Lucerne Publishing\ndomain: lucerne.pub\nindustry: Media\nemployee_range: 51-200\nconfidence: high\nsources: [\"https://lucerne.pub/about\"]",
+      "gold": {
+        "company_name": "Lucerne Publishing",
+        "domain": "lucerne.pub",
+        "industry": "Media",
+        "employee_range": "51-200",
+        "confidence": "high",
+        "sources": [
+          "https://lucerne.pub/about"
+        ]
+      }
+    },
+    {
+      "id": "lead-008",
+      "task": "lead_research",
+      "prompt": "Extract lead research JSON: company_name, domain, industry, employee_range, confidence (low|medium|high), sources (array of https URL strings). Use only facts below.\ncompany_name: Adventure Works\ndomain: adventureworks.example\nindustry: cycling retail\nemployee_range: 11-50\nconfidence: medium\nsources: [\"https://adventureworks.example/team\"]",
+      "gold": {
+        "company_name": "Adventure Works",
+        "domain": "adventureworks.example",
+        "industry": "cycling retail",
+        "employee_range": "11-50",
+        "confidence": "medium",
+        "sources": [
+          "https://adventureworks.example/team"
+        ]
+      }
+    },
+    {
+      "id": "lead-009",
+      "task": "lead_research",
+      "prompt": "Extract lead research JSON: company_name, domain, industry, employee_range, confidence (low|medium|high), sources (array of https URL strings). Use only facts below.\ncompany_name: Humongous Insurance\ndomain: humongous.example\nindustry: Insurance\nemployee_range: 1000+\nconfidence: high\nsources: [\"https://humongous.example/corp\"]",
+      "gold": {
+        "company_name": "Humongous Insurance",
+        "domain": "humongous.example",
+        "industry": "Insurance",
+        "employee_range": "1000+",
+        "confidence": "high",
+        "sources": [
+          "https://humongous.example/corp"
+        ]
+      }
+    },
+    {
+      "id": "lead-010",
+      "task": "lead_research",
+      "prompt": "Extract lead research JSON: company_name, domain, industry, employee_range, confidence (low|medium|high), sources (array of https URL strings). Use only facts below.\ncompany_name: Graphite University\ndomain: graphite.edu\nindustry: education\nemployee_range: 51-200\nconfidence: medium\nsources: [\"https://graphite.edu/facts\"]",
+      "gold": {
+        "company_name": "Graphite University",
+        "domain": "graphite.edu",
+        "industry": "education",
+        "employee_range": "51-200",
+        "confidence": "medium",
+        "sources": [
+          "https://graphite.edu/facts"
+        ]
+      }
+    },
+    {
+      "id": "lead-011",
+      "task": "lead_research",
+      "prompt": "Extract lead research JSON: company_name, domain, industry, employee_range, confidence (low|medium|high), sources (array of https URL strings). Use only facts below.\ncompany_name: Blue Yonder\ndomain: blueyonder.example\nindustry: Aviation\nemployee_range: 201-500\nconfidence: medium\nsources: [\"https://blueyonder.example/about\"]",
+      "gold": {
+        "company_name": "Blue Yonder",
+        "domain": "blueyonder.example",
+        "industry": "Aviation",
+        "employee_range": "201-500",
+        "confidence": "medium",
+        "sources": [
+          "https://blueyonder.example/about"
+        ]
+      }
+    },
+    {
+      "id": "lead-012",
+      "task": "lead_research",
+      "prompt": "Extract lead research JSON: company_name, domain, industry, employee_range, confidence (low|medium|high), sources (array of https URL strings). Use only facts below.\ncompany_name: VanArsdel\ndomain: vanarsdel.example\nindustry: Legal\nemployee_range: 11-50\nconfidence: low\nsources: [\"https://vanarsdel.example/team\"]",
+      "gold": {
+        "company_name": "VanArsdel",
+        "domain": "vanarsdel.example",
+        "industry": "Legal",
+        "employee_range": "11-50",
+        "confidence": "low",
+        "sources": [
+          "https://vanarsdel.example/team"
+        ]
+      }
+    },
+    {
+      "id": "lead-013",
+      "task": "lead_research",
+      "prompt": "Extract lead research JSON: company_name, domain, industry, employee_range, confidence (low|medium|high), sources (array of https URL strings). Use only facts below.\ncompany_name: Trey Research\ndomain: trey.example\nindustry: R&D consulting\nemployee_range: 51-200\nconfidence: medium\nsources: [\"https://trey.example/about\"]",
+      "gold": {
+        "company_name": "Trey Research",
+        "domain": "trey.example",
+        "industry": "R&D consulting",
+        "employee_range": "51-200",
+        "confidence": "medium",
+        "sources": [
+          "https://trey.example/about"
+        ]
+      }
+    },
+    {
+      "id": "lead-014",
+      "task": "lead_research",
+      "prompt": "Extract lead research JSON: company_name, domain, industry, employee_range, confidence (low|medium|high), sources (array of https URL strings). Use only facts below.\ncompany_name: Fourth Coffee\ndomain: fourthcoffee.example\nindustry: Hospitality\nemployee_range: 11-50\nconfidence: medium\nsources: [\"https://fourthcoffee.example/info\"]",
+      "gold": {
+        "company_name": "Fourth Coffee",
+        "domain": "fourthcoffee.example",
+        "industry": "Hospitality",
+        "employee_range": "11-50",
+        "confidence": "medium",
+        "sources": [
+          "https://fourthcoffee.example/info"
+        ]
+      }
+    },
+    {
+      "id": "lead-015",
+      "task": "lead_research",
+      "prompt": "Extract lead research JSON: company_name, domain, industry, employee_range, confidence (low|medium|high), sources (array of https URL strings). Use only facts below.\ncompany_name: Litware Inc\ndomain: litware.example\nindustry: software\nemployee_range: 201-500\nconfidence: high\nsources: [\"https://litware.example/company\"]",
+      "gold": {
+        "company_name": "Litware Inc",
+        "domain": "litware.example",
+        "industry": "software",
+        "employee_range": "201-500",
+        "confidence": "high",
+        "sources": [
+          "https://litware.example/company"
+        ]
+      }
+    },
+    {
+      "id": "agent-search-01",
+      "task": "agent_tools",
+      "prompt": "Find catalog items for query: \"stainless bolts\"",
+      "expected_tool": "search_catalog",
+      "gold_args": {
+        "query": "stainless bolts"
+      }
+    },
+    {
+      "id": "agent-search-02",
+      "task": "agent_tools",
+      "prompt": "Search catalog for SKU PROD-7 availability",
+      "expected_tool": "search_catalog",
+      "gold_args": {
+        "query": "PROD-7"
+      }
+    },
+    {
+      "id": "agent-search-03",
+      "task": "agent_tools",
+      "prompt": "Lookup product stock for query: \"rubber hose\"",
+      "expected_tool": "search_catalog",
+      "gold_args": {
+        "query": "rubber hose"
+      }
+    },
+    {
+      "id": "agent-search-04",
+      "task": "agent_tools",
+      "prompt": "I need to find widgets in the catalog — query: \"widget\"",
+      "expected_tool": "search_catalog",
+      "gold_args": {
+        "query": "widget"
+      }
+    },
+    {
+      "id": "agent-search-05",
+      "task": "agent_tools",
+      "prompt": "Search the catalog for fasteners limit 10",
+      "expected_tool": "search_catalog",
+      "gold_args": {
+        "query": "fasteners",
+        "limit": 10
+      }
+    },
+    {
+      "id": "agent-search-06",
+      "task": "agent_tools",
+      "prompt": "Catalog search: query \"enamel pin\"",
+      "expected_tool": "search_catalog",
+      "gold_args": {
+        "query": "enamel pin"
+      }
+    },
+    {
+      "id": "agent-email-01",
+      "task": "agent_tools",
+      "prompt": "Draft an email to lead@example.com subject \"Follow up\" body mention pricing",
+      "expected_tool": "create_draft_email",
+      "gold_args": {
+        "to": "lead@example.com"
+      }
+    },
+    {
+      "id": "agent-email-02",
+      "task": "agent_tools",
+      "prompt": "Write a follow-up email to buyer@acme.example about the proposal",
+      "expected_tool": "create_draft_email",
+      "gold_args": {
+        "to": "buyer@acme.example"
+      }
+    },
+    {
+      "id": "agent-email-03",
+      "task": "agent_tools",
+      "prompt": "Create draft email to recipient: sales@northwind.example subject Pilot plan body short intro",
+      "expected_tool": "create_draft_email",
+      "gold_args": {
+        "to": "sales@northwind.example"
+      }
+    },
+    {
+      "id": "agent-email-04",
+      "task": "agent_tools",
+      "prompt": "Email outreach to partner@contoso.io subject Partnership body schedule a call",
+      "expected_tool": "create_draft_email",
+      "gold_args": {
+        "to": "partner@contoso.io"
+      }
+    },
+    {
+      "id": "agent-email-05",
+      "task": "agent_tools",
+      "prompt": "Reply draft to customer@fabrikam.test subject Re: shipment body apologize for delay",
+      "expected_tool": "create_draft_email",
+      "gold_args": {
+        "to": "customer@fabrikam.test"
+      }
+    },
+    {
+      "id": "agent-email-06",
+      "task": "agent_tools",
+      "prompt": "Draft outreach email to hello@tailspin.example subject Demo invite body offer Tuesday slot",
+      "expected_tool": "create_draft_email",
+      "gold_args": {
+        "to": "hello@tailspin.example"
+      }
+    }
+  ]
+}

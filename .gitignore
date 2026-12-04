@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.local
+*.log
+evals/results/traces/
+evals/results/*.jsonl
+coverage/
+.DS_Store
+*.tsbuildinfo

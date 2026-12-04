@@ -1,0 +1,2000 @@
+{
+  "provider": "mock",
+  "repeats": 3,
+  "faultRates": {
+    "timeout": 0.03,
+    "broken_json": 0.12,
+    "partial_json": 0.08,
+    "schema_drift": 0.1,
+    "malformed_tool_call": 0.06,
+    "hallucinated_tool": 0.05,
+    "rate_limit_429": 0.05,
+    "server_5xx": 0.04,
+    "empty_response": 0.06,
+    "slow_response": 0.1
+  },
+  "caseCount": 42,
+  "timestamp": "2026-12-04T03:30:29.779Z",
+  "naive": {
+    "passRate": 0.6587301587301587,
+    "avgAttempts": 1,
+    "latencyMs": {
+      "p50": 0,
+      "p95": 50
+    },
+    "tokens": {
+      "p50": 167,
+      "p95": 236
+    },
+    "runs": [
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Injected rate limit"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Injected timeout after 5ms"
+        ],
+        "latencyMs": 5,
+        "totalTokens": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Expected double-quoted property name in JSON at position 13 (line 1 column 14)"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Expected double-quoted property name in JSON at position 13 (line 1 column 14)"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 169
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 169
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+        ],
+        "latencyMs": 1,
+        "totalTokens": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 169
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 169
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 234
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 234
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 234
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 234
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 51,
+        "totalTokens": 234
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Expected double-quoted property name in JSON at position 13 (line 1 column 14)"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 51,
+        "totalTokens": 234
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 50,
+        "totalTokens": 234
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Expected double-quoted property name in JSON at position 13 (line 1 column 14)"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Injected rate limit"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 236
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 236
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 236
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Injected rate limit"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 236
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Expected ',' or '}' after property value in JSON at position 17 (line 1 column 18)"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Expected ',' or '}' after property value in JSON at position 17 (line 1 column 18)"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 169
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 169
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 169
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 169
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 169
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 234
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 234
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Expected double-quoted property name in JSON at position 13 (line 1 column 14)"
+        ],
+        "latencyMs": 1,
+        "totalTokens": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 234
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Expected double-quoted property name in JSON at position 13 (line 1 column 14)"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 234
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 1,
+        "totalTokens": 234
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 234
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Expected double-quoted property name in JSON at position 13 (line 1 column 14)"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Expected ',' or '}' after property value in JSON at position 17 (line 1 column 18)"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 236
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 236
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 236
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 236
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 236
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Injected server error"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 50,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Injected server error"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 50,
+        "totalTokens": 167
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Expected double-quoted property name in JSON at position 13 (line 1 column 14)"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Expected double-quoted property name in JSON at position 13 (line 1 column 14)"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 1,
+        "totalTokens": 167
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Expected double-quoted property name in JSON at position 13 (line 1 column 14)"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 169
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 169
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 169
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Injected timeout after 5ms"
+        ],
+        "latencyMs": 6,
+        "totalTokens": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 50,
+        "totalTokens": 234
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Expected double-quoted property name in JSON at position 13 (line 1 column 14)"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 234
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 234
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Expected double-quoted property name in JSON at position 13 (line 1 column 14)"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 234
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 234
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 234
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 234
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 236
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Injected timeout after 5ms"
+        ],
+        "latencyMs": 5,
+        "totalTokens": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 236
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 236
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 236
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 50,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      }
+    ]
+  },
+  "hardened": {
+    "passRate": 0.9761904761904762,
+    "avgAttempts": 1.6507936507936507,
+    "latencyMs": {
+      "p50": 0,
+      "p95": 50
+    },
+    "tokens": {
+      "p50": 234,
+      "p95": 709
+    },
+    "faultStats": {
+      "faultsCaught": 85,
+      "faultsRecovered": 40,
+      "unrecoveredFailures": 3
+    },
+    "runs": [
+      {
+        "success": false,
+        "attempts": 5,
+        "errors": [
+          "Empty model response",
+          "Invalid JSON in response",
+          "Invalid JSON in response",
+          "Invalid JSON in response",
+          "[\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"sku\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"name\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"number\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"price_usd\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"category\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"boolean\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"in_stock\"\n    ],\n    \"message\": \"Required\"\n  }\n]"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 887
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 1,
+        "totalTokens": 167
+      },
+      {
+        "success": true,
+        "attempts": 4,
+        "errors": [
+          "Injected rate limit",
+          "Empty model response",
+          "Tool calls present but no tools defined on request"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 527
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167
+      },
+      {
+        "success": true,
+        "attempts": 2,
+        "errors": [
+          "Empty model response"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 349
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 169
+      },
+      {
+        "success": true,
+        "attempts": 4,
+        "errors": [
+          "Invalid JSON in response",
+          "[\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"sku\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"name\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"number\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"price_usd\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"category\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"boolean\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"in_stock\"\n    ],\n    \"message\": \"Required\"\n  }\n]",
+          "Invalid JSON in response"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 709
+      },
+      {
+        "success": true,
+        "attempts": 3,
+        "errors": [
+          "Invalid JSON in response",
+          "Tool calls present but no tools defined on request"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 529
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 169
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 234
+      },
+      {
+        "success": true,
+        "attempts": 4,
+        "errors": [
+          "[\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"company_name\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"domain\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"industry\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"employee_range\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"number\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"confidence\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"array\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"sources\"\n    ],\n    \"message\": \"Required\"\n  }\n]",
+          "Invalid JSON in response",
+          "Injected rate limit"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 706
+      },
+      {
+        "success": true,
+        "attempts": 2,
+        "errors": [
+          "[\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"company_name\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"domain\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"industry\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"employee_range\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"number\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"confidence\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"array\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"sources\"\n    ],\n    \"message\": \"Required\"\n  }\n]"
+        ],
+        "latencyMs": 50,
+        "totalTokens": 470
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 234
+      },
+      {
+        "success": true,
+        "attempts": 2,
+        "errors": [
+          "[\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"company_name\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"domain\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"industry\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"employee_range\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"number\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"confidence\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"array\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"sources\"\n    ],\n    \"message\": \"Required\"\n  }\n]"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 470
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 234
+      },
+      {
+        "success": false,
+        "attempts": 5,
+        "errors": [
+          "Tool calls present but no tools defined on request",
+          "Invalid JSON in response",
+          "Tool calls present but no tools defined on request",
+          "Injected server error",
+          "Invalid JSON in response"
+        ],
+        "latencyMs": 1,
+        "totalTokens": 942
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 234
+      },
+      {
+        "success": true,
+        "attempts": 2,
+        "errors": [
+          "Invalid JSON in response"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 470
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 234
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 50,
+        "totalTokens": 236
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 236
+      },
+      {
+        "success": false,
+        "attempts": 5,
+        "errors": [
+          "[\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"company_name\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"domain\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"industry\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"employee_range\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"number\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"confidence\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"array\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"sources\"\n    ],\n    \"message\": \"Required\"\n  }\n]",
+          "Invalid JSON in response",
+          "Invalid JSON in response",
+          "Invalid JSON in response",
+          "Invalid JSON in response"
+        ],
+        "latencyMs": 1,
+        "totalTokens": 1180
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 236
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 236
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 2,
+        "errors": [
+          "Unknown tool: delete_everything"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 320
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 50,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 2,
+        "errors": [
+          "Empty model response"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 320
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 2,
+        "errors": [
+          "Unknown tool: delete_everything"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 320
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167
+      },
+      {
+        "success": true,
+        "attempts": 5,
+        "errors": [
+          "Invalid JSON in response",
+          "Empty model response",
+          "[\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"sku\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"name\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"number\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"price_usd\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"category\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"boolean\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"in_stock\"\n    ],\n    \"message\": \"Required\"\n  }\n]",
+          "Invalid JSON in response"
+        ],
+        "latencyMs": 1,
+        "totalTokens": 887
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167
+      },
+      {
+        "success": true,
+        "attempts": 2,
+        "errors": [
+          "Invalid JSON in response"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 347
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167
+      },
+      {
+        "success": true,
+        "attempts": 3,
+        "errors": [
+          "Invalid JSON in response",
+          "Invalid JSON in response"
+        ],
+        "latencyMs": 50,
+        "totalTokens": 529
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 169
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 169
+      },
+      {
+        "success": true,
+        "attempts": 3,
+        "errors": [
+          "Invalid JSON in response",
+          "Empty model response"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 529
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 169
+      },
+      {
+        "success": true,
+        "attempts": 2,
+        "errors": [
+          "Tool calls present but no tools defined on request"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 470
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 234
+      },
+      {
+        "success": true,
+        "attempts": 2,
+        "errors": [
+          "[\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"company_name\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"domain\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"industry\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"employee_range\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"number\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"confidence\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"array\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"sources\"\n    ],\n    \"message\": \"Required\"\n  }\n]"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 470
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 234
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 234
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 234
+      },
+      {
+        "success": true,
+        "attempts": 3,
+        "errors": [
+          "Injected timeout after 5ms",
+          "Tool calls present but no tools defined on request"
+        ],
+        "latencyMs": 6,
+        "totalTokens": 470
+      },
+      {
+        "success": true,
+        "attempts": 5,
+        "errors": [
+          "Empty model response",
+          "Invalid JSON in response",
+          "Invalid JSON in response",
+          "[\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"company_name\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"domain\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"industry\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"employee_range\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"number\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"confidence\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"array\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"sources\"\n    ],\n    \"message\": \"Required\"\n  }\n]"
+        ],
+        "latencyMs": 2,
+        "totalTokens": 1178
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 234
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 234
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 236
+      },
+      {
+        "success": true,
+        "attempts": 3,
+        "errors": [
+          "Invalid JSON in response",
+          "Invalid JSON in response"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 708
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 236
+      },
+      {
+        "success": true,
+        "attempts": 2,
+        "errors": [
+          "Invalid JSON in response"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 472
+      },
+      {
+        "success": true,
+        "attempts": 3,
+        "errors": [
+          "Tool calls present but no tools defined on request",
+          "Tool calls present but no tools defined on request"
+        ],
+        "latencyMs": 51,
+        "totalTokens": 708
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 50,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 2,
+        "errors": [
+          "Injected timeout after 5ms"
+        ],
+        "latencyMs": 6,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 2,
+        "errors": [
+          "Malformed JSON arguments for search_catalog"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 320
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 2,
+        "errors": [
+          "Empty model response"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 347
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167
+      },
+      {
+        "success": true,
+        "attempts": 2,
+        "errors": [
+          "Empty model response"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 347
+      },
+      {
+        "success": true,
+        "attempts": 2,
+        "errors": [
+          "Invalid JSON in response"
+        ],
+        "latencyMs": 1,
+        "totalTokens": 347
+      },
+      {
+        "success": true,
+        "attempts": 5,
+        "errors": [
+          "[\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"sku\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"name\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"number\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"price_usd\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"category\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"boolean\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"in_stock\"\n    ],\n    \"message\": \"Required\"\n  }\n]",
+          "Invalid JSON in response",
+          "Tool calls present but no tools defined on request",
+          "Injected timeout after 5ms"
+        ],
+        "latencyMs": 6,
+        "totalTokens": 707
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167
+      },
+      {
+        "success": true,
+        "attempts": 2,
+        "errors": [
+          "[\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"sku\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"name\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"number\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"price_usd\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"category\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"boolean\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"in_stock\"\n    ],\n    \"message\": \"Required\"\n  }\n]"
+        ],
+        "latencyMs": 1,
+        "totalTokens": 347
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 169
+      },
+      {
+        "success": true,
+        "attempts": 2,
+        "errors": [
+          "Injected timeout after 5ms"
+        ],
+        "latencyMs": 56,
+        "totalTokens": 169
+      },
+      {
+        "success": true,
+        "attempts": 3,
+        "errors": [
+          "Tool calls present but no tools defined on request",
+          "Injected rate limit"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 349
+      },
+      {
+        "success": true,
+        "attempts": 5,
+        "errors": [
+          "Invalid JSON in response",
+          "Invalid JSON in response",
+          "Injected server error",
+          "Tool calls present but no tools defined on request"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 709
+      },
+      {
+        "success": true,
+        "attempts": 2,
+        "errors": [
+          "Invalid JSON in response"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 349
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 234
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 234
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 50,
+        "totalTokens": 234
+      },
+      {
+        "success": true,
+        "attempts": 2,
+        "errors": [
+          "Invalid JSON in response"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 470
+      },
+      {
+        "success": true,
+        "attempts": 5,
+        "errors": [
+          "Invalid JSON in response",
+          "[\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"company_name\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"domain\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"industry\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"employee_range\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"number\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"confidence\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"array\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"sources\"\n    ],\n    \"message\": \"Required\"\n  }\n]",
+          "[\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"company_name\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"domain\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"industry\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"employee_range\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"number\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"confidence\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"array\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"sources\"\n    ],\n    \"message\": \"Required\"\n  }\n]",
+          "Injected timeout after 5ms"
+        ],
+        "latencyMs": 5,
+        "totalTokens": 942
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 51,
+        "totalTokens": 234
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 234
+      },
+      {
+        "success": true,
+        "attempts": 2,
+        "errors": [
+          "Injected server error"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 234
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 234
+      },
+      {
+        "success": true,
+        "attempts": 2,
+        "errors": [
+          "Invalid JSON in response"
+        ],
+        "latencyMs": 1,
+        "totalTokens": 470
+      },
+      {
+        "success": true,
+        "attempts": 2,
+        "errors": [
+          "Invalid JSON in response"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 472
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 236
+      },
+      {
+        "success": true,
+        "attempts": 4,
+        "errors": [
+          "Invalid JSON in response",
+          "Invalid JSON in response",
+          "Injected server error"
+        ],
+        "latencyMs": 1,
+        "totalTokens": 708
+      },
+      {
+        "success": true,
+        "attempts": 2,
+        "errors": [
+          "Invalid JSON in response"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 472
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 236
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 51,
+        "totalTokens": 160
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 50,
+        "totalTokens": 160
+      }
+    ]
+  },
+  "traceFile": "evals/results/traces/trace-mock-2026-12-04T03-30-07-117Z.jsonl"
+}

@@ -1,0 +1,2305 @@
+{
+  "provider": "mock",
+  "repeats": 3,
+  "faultRates": {
+    "timeout": 0.03,
+    "broken_json": 0.12,
+    "partial_json": 0.08,
+    "schema_drift": 0.1,
+    "malformed_tool_call": 0.06,
+    "hallucinated_tool": 0.05,
+    "rate_limit_429": 0.05,
+    "server_5xx": 0.04,
+    "empty_response": 0.06,
+    "slow_response": 0.1
+  },
+  "caseCount": 42,
+  "timestamp": "2026-12-04T04:29:15.875Z",
+  "naive": {
+    "passRate": 0.6825396825396826,
+    "avgAttempts": 1,
+    "latencyMs": {
+      "p50": 0,
+      "p95": 6001
+    },
+    "tokens": {
+      "p50": 164,
+      "p95": 268
+    },
+    "runs": [
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+        ],
+        "latencyMs": 1,
+        "totalTokens": 0,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 169,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 170,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 164,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Expected double-quoted property name in JSON at position 13 (line 1 column 14)"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 169,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 163,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 176,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Injected timeout hang 6000ms"
+        ],
+        "latencyMs": 6001,
+        "totalTokens": 0,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 51,
+        "totalTokens": 166,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 172,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 164,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 268,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 235,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 1,
+        "totalTokens": 256,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 236,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 243,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 300,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 257,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 275,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 242,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 50,
+        "totalTokens": 252,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 288,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 254,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 267,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 247,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 240,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 50,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Injected timeout hang 6000ms"
+        ],
+        "latencyMs": 6002,
+        "totalTokens": 0,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 169,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 170,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 164,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 170,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 51,
+        "totalTokens": 169,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Injected timeout hang 6000ms"
+        ],
+        "latencyMs": 6002,
+        "totalTokens": 0,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 191,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Expected ',' or '}' after property value in JSON at position 17 (line 1 column 18)"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Injected timeout hang 6000ms"
+        ],
+        "latencyMs": 6003,
+        "totalTokens": 0,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Injected timeout hang 6000ms"
+        ],
+        "latencyMs": 6002,
+        "totalTokens": 0,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 166,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 1,
+        "totalTokens": 172,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 164,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 211,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 268,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 235,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 256,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Expected double-quoted property name in JSON at position 13 (line 1 column 14)"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Expected ',' or '}' after property value in JSON at position 17 (line 1 column 18)"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Expected ',' or '}' after property value in JSON at position 17 (line 1 column 18)"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Injected server error"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 242,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 252,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 51,
+        "totalTokens": 288,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 254,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 267,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 247,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Expected double-quoted property name in JSON at position 13 (line 1 column 14)"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+        ],
+        "latencyMs": 1,
+        "totalTokens": 0,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Injected server error"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 169,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 170,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 164,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 170,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 169,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 163,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 191,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Injected timeout hang 6000ms"
+        ],
+        "latencyMs": 6001,
+        "totalTokens": 0,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 171,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 195,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 166,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 172,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 164,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 211,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Expected double-quoted property name in JSON at position 13 (line 1 column 14)"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 235,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 1,
+        "totalTokens": 256,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 236,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Injected timeout hang 6000ms"
+        ],
+        "latencyMs": 6002,
+        "totalTokens": 0,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 300,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Expected double-quoted property name in JSON at position 13 (line 1 column 14)"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 50,
+        "totalTokens": 275,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 242,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Injected rate limit"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Expected ',' or '}' after property value in JSON at position 17 (line 1 column 18)"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 1,
+        "totalTokens": 254,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 267,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 50,
+        "totalTokens": 247,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Expected double-quoted property name in JSON at position 13 (line 1 column 14)"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Injected timeout hang 6000ms"
+        ],
+        "latencyMs": 6002,
+        "totalTokens": 0,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [
+          "Expected property name or '}' in JSON at position 1 (line 1 column 2)"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 0,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 50,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      }
+    ]
+  },
+  "hardened": {
+    "passRate": 0.7142857142857143,
+    "avgAttempts": 1.6349206349206349,
+    "latencyMs": {
+      "p50": 0,
+      "p95": 4005
+    },
+    "tokens": {
+      "p50": 211,
+      "p95": 703
+    },
+    "faultStats": {
+      "faultsCaught": 82,
+      "faultsRecovered": 36,
+      "unrecoveredFailures": 36,
+      "circuitFallbackCalls": 0
+    },
+    "runs": [
+      {
+        "success": false,
+        "attempts": 4,
+        "errors": [
+          "Tool calls present but no tools defined on request",
+          "Tool calls present but no tools defined on request",
+          "Injected rate limit"
+        ],
+        "latencyMs": 2,
+        "totalTokens": 527,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 169,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 170,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 164,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 5,
+        "errors": [
+          "Invalid JSON in response",
+          "Invalid JSON in response",
+          "[\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"sku\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"name\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"number\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"price_usd\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"category\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"boolean\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"in_stock\"\n    ],\n    \"message\": \"Required\"\n  }\n]",
+          "Invalid JSON in response"
+        ],
+        "latencyMs": 2,
+        "totalTokens": 890,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 2,
+        "errors": [
+          "Empty model response"
+        ],
+        "latencyMs": 1,
+        "totalTokens": 349,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 2,
+        "errors": [
+          "[\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"sku\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"name\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"number\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"price_usd\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"category\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"boolean\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"in_stock\"\n    ],\n    \"message\": \"Required\"\n  }\n]"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 343,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 4,
+        "errors": [
+          "Tool calls present but no tools defined on request",
+          "[\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"sku\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"name\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"number\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"price_usd\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"category\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"boolean\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"in_stock\"\n    ],\n    \"message\": \"Required\"\n  }\n]",
+          "Tool calls present but no tools defined on request"
+        ],
+        "latencyMs": 51,
+        "totalTokens": 731,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 176,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 2,
+        "errors": [
+          "Pipeline timeout"
+        ],
+        "latencyMs": 4005,
+        "totalTokens": 171,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 2,
+        "errors": [
+          "Tool calls present but no tools defined on request"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 375,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 50,
+        "totalTokens": 166,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 172,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 164,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 4,
+        "errors": [
+          "Tool calls present but no tools defined on request",
+          "Pipeline timeout",
+          "Invalid JSON in response"
+        ],
+        "latencyMs": 4004,
+        "totalTokens": 571,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 268,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 3,
+        "errors": [
+          "[\n  {\n    \"code\": \"too_big\",\n    \"maximum\": 1,\n    \"type\": \"number\",\n    \"inclusive\": true,\n    \"exact\": false,\n    \"message\": \"Number must be less than or equal to 1\",\n    \"path\": [\n      \"confidence\"\n    ]\n  }\n]",
+          "Injected rate limit"
+        ],
+        "latencyMs": 1,
+        "totalTokens": 471,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 256,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 236,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 243,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 300,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 257,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 275,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 242,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 50,
+        "totalTokens": 252,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 2,
+        "errors": [
+          "[\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"company_name\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"domain\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"industry\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"employee_range\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"number\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"confidence\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"array\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"sources\"\n    ],\n    \"message\": \"Required\"\n  }\n]"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 524,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 3,
+        "errors": [
+          "Tool calls present but no tools defined on request",
+          "Invalid JSON in response"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 726,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 1,
+        "totalTokens": 267,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 247,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 240,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 51,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 4,
+        "errors": [
+          "Pipeline timeout",
+          "Malformed JSON arguments for search_catalog",
+          "Wrong tool \"search_catalog\"; this task requires \"create_draft_email\".",
+          "Wrong tool \"search_catalog\"; this task requires \"create_draft_email\"."
+        ],
+        "latencyMs": 4004,
+        "totalTokens": 480,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 1,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 167,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 169,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 170,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 164,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 170,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 50,
+        "totalTokens": 169,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 3,
+        "errors": [
+          "Pipeline timeout",
+          "[\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"sku\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"name\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"number\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"price_usd\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"category\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"boolean\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"in_stock\"\n    ],\n    \"message\": \"Required\"\n  }\n]"
+        ],
+        "latencyMs": 4005,
+        "totalTokens": 343,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 191,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 2,
+        "errors": [
+          "Invalid JSON in response"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 356,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 2,
+        "errors": [
+          "Pipeline timeout"
+        ],
+        "latencyMs": 4006,
+        "totalTokens": 171,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 2,
+        "errors": [
+          "Pipeline timeout"
+        ],
+        "latencyMs": 4054,
+        "totalTokens": 195,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 166,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 172,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 164,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 211,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 268,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 4,
+        "errors": [
+          "[\n  {\n    \"code\": \"too_big\",\n    \"maximum\": 1,\n    \"type\": \"number\",\n    \"inclusive\": true,\n    \"exact\": false,\n    \"message\": \"Number must be less than or equal to 1\",\n    \"path\": [\n      \"confidence\"\n    ]\n  }\n]",
+          "Pipeline timeout",
+          "Invalid JSON in response"
+        ],
+        "latencyMs": 4004,
+        "totalTokens": 707,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 256,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 2,
+        "errors": [
+          "Tool calls present but no tools defined on request"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 472,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 3,
+        "errors": [
+          "Invalid JSON in response",
+          "Pipeline timeout"
+        ],
+        "latencyMs": 4005,
+        "totalTokens": 479,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 2,
+        "errors": [
+          "Invalid JSON in response"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 536,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 2,
+        "errors": [
+          "Invalid JSON in response"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 493,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 2,
+        "errors": [
+          "Injected server error"
+        ],
+        "latencyMs": 50,
+        "totalTokens": 275,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 242,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 2,
+        "errors": [
+          "Tool calls present but no tools defined on request"
+        ],
+        "latencyMs": 1,
+        "totalTokens": 488,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 50,
+        "totalTokens": 288,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 2,
+        "errors": [
+          "Empty model response"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 490,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 267,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 247,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 2,
+        "errors": [
+          "Invalid JSON in response"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 476,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 4,
+        "errors": [
+          "Malformed JSON arguments for search_catalog",
+          "Malformed JSON arguments for search_catalog",
+          "Tool \"search_catalog\" argument \"query\" should include \"stainless bolts\" (got \"widget\").",
+          "Tool \"search_catalog\" argument \"query\" should include \"stainless bolts\" (got \"search_catalog\")."
+        ],
+        "latencyMs": 2,
+        "totalTokens": 640,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 3,
+        "errors": [
+          "Malformed JSON arguments for search_catalog",
+          "Wrong tool \"search_catalog\"; this task requires \"create_draft_email\".",
+          "Wrong tool \"search_catalog\"; this task requires \"create_draft_email\"."
+        ],
+        "latencyMs": 0,
+        "totalTokens": 480,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 3,
+        "errors": [
+          "Injected server error",
+          "Invalid JSON in response"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 347,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 169,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 170,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 164,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 3,
+        "errors": [
+          "[\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"sku\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"name\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"number\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"price_usd\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"category\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"boolean\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"in_stock\"\n    ],\n    \"message\": \"Required\"\n  }\n]",
+          "Pipeline timeout"
+        ],
+        "latencyMs": 4006,
+        "totalTokens": 350,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 169,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 4,
+        "errors": [
+          "Empty model response",
+          "Invalid JSON in response",
+          "[\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"sku\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"name\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"number\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"price_usd\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"category\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"boolean\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"in_stock\"\n    ],\n    \"message\": \"Required\"\n  }\n]"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 703,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 191,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 2,
+        "errors": [
+          "Pipeline timeout"
+        ],
+        "latencyMs": 4055,
+        "totalTokens": 176,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 171,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 195,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 166,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 172,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 164,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 2,
+        "errors": [
+          "[\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"sku\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"name\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"number\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"price_usd\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"category\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"boolean\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"in_stock\"\n    ],\n    \"message\": \"Required\"\n  }\n]"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 391,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 5,
+        "errors": [
+          "Invalid JSON in response",
+          "[\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"company_name\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"domain\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"industry\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"employee_range\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"number\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"confidence\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"array\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"sources\"\n    ],\n    \"message\": \"Required\"\n  }\n]",
+          "Invalid JSON in response",
+          "Invalid JSON in response",
+          "Invalid JSON in response"
+        ],
+        "latencyMs": 1,
+        "totalTokens": 1212,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 4,
+        "errors": [
+          "[\n  {\n    \"code\": \"too_big\",\n    \"maximum\": 1,\n    \"type\": \"number\",\n    \"inclusive\": true,\n    \"exact\": false,\n    \"message\": \"Number must be less than or equal to 1\",\n    \"path\": [\n      \"confidence\"\n    ]\n  }\n]",
+          "Tool calls present but no tools defined on request",
+          "Invalid JSON in response"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 943,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 256,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 236,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 2,
+        "errors": [
+          "Pipeline timeout"
+        ],
+        "latencyMs": 4005,
+        "totalTokens": 243,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 1,
+        "totalTokens": 300,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 3,
+        "errors": [
+          "Invalid JSON in response",
+          "Pipeline timeout"
+        ],
+        "latencyMs": 4005,
+        "totalTokens": 493,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 51,
+        "totalTokens": 275,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 242,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 5,
+        "errors": [
+          "Injected rate limit",
+          "Pipeline timeout",
+          "Invalid JSON in response",
+          "Injected server error",
+          "Invalid JSON in response"
+        ],
+        "latencyMs": 4006,
+        "totalTokens": 488,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 2,
+        "errors": [
+          "Invalid JSON in response"
+        ],
+        "latencyMs": 51,
+        "totalTokens": 524,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 2,
+        "errors": [
+          "[\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"company_name\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"domain\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"industry\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"string\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"employee_range\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"number\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"confidence\"\n    ],\n    \"message\": \"Required\"\n  },\n  {\n    \"code\": \"invalid_type\",\n    \"expected\": \"array\",\n    \"received\": \"undefined\",\n    \"path\": [\n      \"sources\"\n    ],\n    \"message\": \"Required\"\n  }\n]"
+        ],
+        "latencyMs": 1,
+        "totalTokens": 490,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 267,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 50,
+        "totalTokens": 247,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 2,
+        "errors": [
+          "Invalid JSON in response"
+        ],
+        "latencyMs": 0,
+        "totalTokens": 476,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 2,
+        "errors": [
+          "Pipeline timeout"
+        ],
+        "latencyMs": 4005,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 4,
+        "errors": [
+          "Malformed JSON arguments for search_catalog",
+          "Tool \"search_catalog\" argument \"query\" should include \"rubber hose\" (got \"widget\").",
+          "Malformed JSON arguments for search_catalog",
+          "Tool \"search_catalog\" argument \"query\" should include \"rubber hose\" (got \"widget\")."
+        ],
+        "latencyMs": 0,
+        "totalTokens": 640,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 51,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": true,
+        "attempts": 1,
+        "errors": [],
+        "latencyMs": 0,
+        "totalTokens": 160,
+        "circuitFallbackCalls": 0
+      },
+      {
+        "success": false,
+        "attempts": 4,
+        "errors": [
+          "Empty model response",
+          "Pipeline timeout",
+          "Wrong tool \"search_catalog\"; this task requires \"create_draft_email\".",
+          "Wrong tool \"search_catalog\"; this task requires \"create_draft_email\"."
+        ],
+        "latencyMs": 4004,
+        "totalTokens": 480,
+        "circuitFallbackCalls": 0
+      }
+    ]
+  },
+  "traceFile": "evals/results/traces/trace-mock-2026-12-04T04-27-08-634Z.jsonl",
+  "perTask": {
+    "naive": {
+      "product_extraction": {
+        "runs": 45,
+        "pass": 28,
+        "passRate": 0.6222222222222222,
+        "avgAttempts": 1,
+        "totalTokens": 5701
+      },
+      "lead_research": {
+        "runs": 45,
+        "pass": 28,
+        "passRate": 0.6222222222222222,
+        "avgAttempts": 1,
+        "totalTokens": 8481
+      },
+      "agent_tools": {
+        "runs": 36,
+        "pass": 30,
+        "passRate": 0.8333333333333334,
+        "avgAttempts": 1,
+        "totalTokens": 4960
+      }
+    },
+    "hardened": {
+      "product_extraction": {
+        "runs": 45,
+        "pass": 32,
+        "passRate": 0.7111111111111111,
+        "avgAttempts": 1.6888888888888889,
+        "totalTokens": 11814
+      },
+      "lead_research": {
+        "runs": 45,
+        "pass": 27,
+        "passRate": 0.6,
+        "avgAttempts": 1.7555555555555555,
+        "totalTokens": 17480
+      },
+      "agent_tools": {
+        "runs": 36,
+        "pass": 31,
+        "passRate": 0.8611111111111112,
+        "avgAttempts": 1.4166666666666667,
+        "totalTokens": 7680
+      }
+    }
+  }
+}
