@@ -23,8 +23,12 @@ function detectTaskType(request: ChatCompletionRequest): string {
 }
 
 function extractUserPayload(request: ChatCompletionRequest): string {
-  const user = [...request.messages].reverse().find((m) => m.role === "user");
-  return user?.content ?? "";
+  const users = request.messages.filter((m) => m.role === "user");
+  for (const m of users) {
+    const embedded = /Original input:\s*\n([\s\S]*?)(?:\n\n|$)/.exec(m.content);
+    if (embedded) return embedded[1]!.trim();
+  }
+  return users[0]?.content ?? "";
 }
 
 function parseProductFromPrompt(text: string): Record<string, unknown> {
@@ -59,6 +63,7 @@ function parseProductFromPrompt(text: string): Record<string, unknown> {
     text.match(/\|\s*[^|]+\s*\|\s*([^|]+)\s*\|/i)?.[1]?.trim() ??
     text.match(/\bPROD-\d+\s+([^/$\n]+?)\s+\$/i)?.[1]?.trim() ??
     text.match(/\n([A-Z][A-Za-z0-9 ]{2,30})\nNOT in stock/i)?.[1]?.trim() ??
+    text.match(/name:\s*([A-Za-z][A-Za-z0-9 ]+)/i)?.[1]?.trim() ??
     text.match(/product:\s*([A-Za-z][A-Za-z0-9 ]+)/i)?.[1]?.trim() ??
     "Sample Widget";
 
@@ -123,11 +128,24 @@ function parseLeadFromPrompt(text: string): Record<string, unknown> {
   if (text.match(/\b120\b/)) employee_range = "51-200";
   if (text.match(/\b220\b/)) employee_range = "201-500";
   if (text.match(/\b900\b/)) employee_range = "501-1000";
-  const confidence = Number(
-    text.match(/confidence[:\s]+([\d.]+)/i)?.[1] ??
-      text.match(/~\s*([\d.]+)\s+employees/i)?.[1] ??
-      0.85,
-  );
+  if (text.match(/employee_range[:\s]+([^\s\n]+)/i)) {
+    employee_range = text.match(/employee_range[:\s]+([^\s\n]+)/i)![1]!.trim();
+  }
+
+  const confidence =
+    text.match(/confidence[:\s]+(low|medium|high)/i)?.[1]?.toLowerCase() ??
+    "medium";
+
+  let sources: string[] = ["https://example.com/source"];
+  const sourcesJson = text.match(/sources[:\s]+(\[[^\]]+\])/i)?.[1];
+  if (sourcesJson) {
+    try {
+      const parsed = JSON.parse(sourcesJson) as string[];
+      if (parsed.length) sources = parsed;
+    } catch {
+      /* keep default */
+    }
+  }
 
   return {
     company_name: company.replace(/"/g, "").trim(),
@@ -135,7 +153,7 @@ function parseLeadFromPrompt(text: string): Record<string, unknown> {
     industry: industry.replace(/"/g, "").trim(),
     employee_range,
     confidence,
-    sources: ["mock_catalog", "mock_web"],
+    sources,
   };
 }
 

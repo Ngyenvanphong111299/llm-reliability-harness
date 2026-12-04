@@ -97,12 +97,16 @@ export async function runAgentToolsHardened(
 export async function runAgentToolsNaive(
   userMessage: string,
   tools: ToolDefinition[],
-  options: Pick<PipelineOptions<unknown>, "provider">,
+  options: Pick<PipelineOptions<unknown>, "provider" | "attemptTimeoutMs">,
 ): Promise<PipelineResult<unknown>> {
   const request = buildAgentToolsRequest(
     userMessage,
     tools,
     options.provider.name,
   );
-  return runNaiveCompletion(request, options.provider);
+  return runNaiveCompletion(
+    request,
+    options.provider,
+    options.attemptTimeoutMs,
+  );
 }

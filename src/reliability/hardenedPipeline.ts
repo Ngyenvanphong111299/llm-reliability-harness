@@ -12,6 +12,10 @@ import { classifyError } from "../tracing/errorClass.js";
 import type { IdempotencyStore } from "./idempotency.js";
 import { isRetryableProviderError } from "./retryPolicy.js";
 import { parseModelJson } from "./jsonExtract.js";
+import {
+  getOriginalUserInput,
+  withOriginalInputRepair,
+} from "./originalInput.js";
 
 export interface ToolSemanticChecker {
   (calls: Array<{ name: string; args: unknown }>): {
@@ -153,7 +157,11 @@ export async function runHardenedPipeline<T>(
   let totalLatencyMs = 0;
   let totalTokens = 0;
   let repairAttempts = 0;
-  let semanticRepromptUsed = false;
+  let semanticRepromptCount = 0;
+  const maxSemanticReprompts = 2;
+  const originalUserInput = getOriginalUserInput(request.messages);
+  const repairUser = (instruction: string) =>
+    withOriginalInputRepair(originalUserInput, instruction);
 
   if (options.idempotencyKey && options.idempotencyStore) {
     const cached = await options.idempotencyStore.get(options.idempotencyKey);
@@ -230,7 +238,9 @@ export async function runHardenedPipeline<T>(
           });
           messages.push({
             role: "user",
-            content: `Fix tool errors: ${errMsg}. Use only declared tools with valid JSON arguments.`,
+            content: repairUser(
+              `Fix tool errors: ${errMsg}. Use only declared tools with valid JSON arguments.`,
+            ),
           });
           await sleep(backoffMs(attempt));
           continue;
@@ -241,8 +251,12 @@ export async function runHardenedPipeline<T>(
       if (toolResult.calls.length > 0) {
         if (options.toolSemanticCheck) {
           const sem = options.toolSemanticCheck(toolResult.calls);
-          if (!sem.ok && !semanticRepromptUsed && attempt < maxRetries) {
-            semanticRepromptUsed = true;
+          if (
+            !sem.ok &&
+            semanticRepromptCount < maxSemanticReprompts &&
+            attempt < maxRetries
+          ) {
+            semanticRepromptCount += 1;
             errors.push(sem.error ?? "Tool semantic mismatch");
             await logAttempt(options, {
               attempt,
@@ -255,7 +269,9 @@ export async function runHardenedPipeline<T>(
             });
             messages.push({
               role: "user",
-              content: `${sem.error} Call the correct tool with matching arguments.`,
+              content: repairUser(
+                `${sem.error} Call the correct tool with matching arguments.`,
+              ),
             });
             await sleep(backoffMs(attempt));
             continue;
@@ -307,7 +323,9 @@ export async function runHardenedPipeline<T>(
         if (attempt < maxRetries) {
           messages.push({
             role: "user",
-            content: "Previous response was empty. Return valid JSON only.",
+            content: repairUser(
+              "Previous response was empty. Return valid JSON only.",
+            ),
           });
           await sleep(backoffMs(attempt));
           continue;
@@ -332,7 +350,9 @@ export async function runHardenedPipeline<T>(
         if (attempt < maxRetries) {
           messages.push({
             role: "user",
-            content: `Repair invalid JSON. Output only valid JSON matching the schema. Broken payload was: ${content.slice(0, 200)}`,
+            content: repairUser(
+              `Repair invalid JSON. Output only valid JSON matching the schema. Broken payload was: ${content.slice(0, 200)}`,
+            ),
           });
           await sleep(backoffMs(attempt));
           continue;
@@ -356,7 +376,9 @@ export async function runHardenedPipeline<T>(
         if (attempt < maxRetries) {
           messages.push({
             role: "user",
-            content: `Schema validation failed: ${msg}. Return corrected JSON.`,
+            content: repairUser(
+              `Schema validation failed: ${msg}. Return corrected JSON.`,
+            ),
           });
           await sleep(backoffMs(attempt));
           continue;
@@ -442,10 +464,16 @@ export async function runHardenedPipeline<T>(
 export async function runNaiveCompletion(
   request: ChatCompletionRequest,
   provider: ChatCompletionProvider,
+  attemptTimeoutMs?: number,
 ): Promise<PipelineResult<unknown>> {
   const start = Date.now();
   try {
-    const raw = await provider.complete(request);
+    const raw = attemptTimeoutMs
+      ? await withAttemptTimeout(
+          (signal) => provider.complete(request, signal),
+          attemptTimeoutMs,
+        )
+      : await provider.complete(request);
     const toolCalls = extractToolCalls(raw);
     if (toolCalls?.length) {
       const calls = toolCalls.map((tc) => ({

@@ -19,7 +19,7 @@ export function buildLeadResearchRequest(
       {
         role: "system",
         content:
-          "Return lead research JSON: company_name, domain, industry, employee_range, confidence, sources.",
+          "Return lead research JSON with keys: company_name, domain, industry, employee_range, confidence (low|medium|high), sources (array of https URL strings cited from the input).",
       },
       { role: "user", content: prompt },
     ],
@@ -39,8 +39,12 @@ export async function runLeadResearchHardened(
 
 export async function runLeadResearchNaive(
   prompt: string,
-  options: Pick<PipelineOptions<unknown>, "provider">,
+  options: Pick<PipelineOptions<unknown>, "provider" | "attemptTimeoutMs">,
 ): Promise<PipelineResult<unknown>> {
   const request = buildLeadResearchRequest(prompt, options.provider.name);
-  return runNaiveCompletion(request, options.provider);
+  return runNaiveCompletion(
+    request,
+    options.provider,
+    options.attemptTimeoutMs,
+  );
 }

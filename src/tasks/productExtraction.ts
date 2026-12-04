@@ -39,8 +39,12 @@ export async function runProductExtractionHardened(
 
 export async function runProductExtractionNaive(
   prompt: string,
-  options: Pick<PipelineOptions<unknown>, "provider">,
+  options: Pick<PipelineOptions<unknown>, "provider" | "attemptTimeoutMs">,
 ): Promise<PipelineResult<unknown>> {
   const request = buildProductExtractionRequest(prompt, options.provider.name);
-  return runNaiveCompletion(request, options.provider);
+  return runNaiveCompletion(
+    request,
+    options.provider,
+    options.attemptTimeoutMs,
+  );
 }

@@ -218,7 +218,14 @@ export class FaultInjectingProvider implements ChatCompletionProvider {
     request: ChatCompletionRequest,
     signal?: AbortSignal,
   ): Promise<ChatCompletionResponse> {
-    const fault = this.session.nextFault();
+    let fault = this.session.nextFault();
+    if (
+      fault &&
+      (fault === "malformed_tool_call" || fault === "hallucinated_tool") &&
+      !request.tools?.length
+    ) {
+      fault = null;
+    }
 
     if (fault === "timeout") {
       const hang = this.options.timeoutHangMs ?? 60_000;

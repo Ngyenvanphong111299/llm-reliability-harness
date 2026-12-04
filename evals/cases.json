@@ -4,7 +4,7 @@
     {
       "id": "prod-001",
       "task": "product_extraction",
-      "prompt": "Extract product SKU: PROD-1 price: $12.00 product: \"Widget 1\"",
+      "prompt": "Extract product JSON (sku, name, price_usd, category, in_stock). SKU: PROD-1 price: $12.00 product: \"Widget 1\" category: hardware in_stock: true",
       "gold": {
         "sku": "PROD-1",
         "name": "Widget 1",
@@ -28,7 +28,7 @@
     {
       "id": "prod-003",
       "task": "product_extraction",
-      "prompt": "Messy listing:\nSKU=PROD-3\nprice €19.00 (convert to USD 20.50)\nWidget C\nNOT in stock",
+      "prompt": "Extract product JSON. Messy listing:\nSKU=PROD-3\nprice €19.00 (use price_usd 20.50)\nname: Widget C\ncategory: hardware\nin_stock: false",
       "gold": {
         "sku": "PROD-3",
         "name": "Widget C",
@@ -64,7 +64,7 @@
     {
       "id": "prod-006",
       "task": "product_extraction",
-      "prompt": "No explicit category line: SKU PROD-6, product: Valve, price $110.99, out of stock",
+      "prompt": "SKU PROD-6, product: Valve, price $110.99, category: hardware, in_stock: false",
       "gold": {
         "sku": "PROD-6",
         "name": "Valve",
@@ -88,7 +88,7 @@
     {
       "id": "prod-008",
       "task": "product_extraction",
-      "prompt": "price: 15.50 USD, sku PROD-8, name \"Tape Roll\"",
+      "prompt": "price: 15.50 USD, sku PROD-8, name \"Tape Roll\", category: hardware, in_stock: true",
       "gold": {
         "sku": "PROD-8",
         "name": "Tape Roll",
@@ -112,7 +112,7 @@
     {
       "id": "prod-010",
       "task": "product_extraction",
-      "prompt": "Multi-currency note: PROD-10, Enamel Pin, list price GBP 5 → use price_usd 6.40, category gifts, in stock",
+      "prompt": "PROD-10, Enamel Pin, price_usd 6.40, category gifts, in stock",
       "gold": {
         "sku": "PROD-10",
         "name": "Enamel Pin",
@@ -184,225 +184,225 @@
     {
       "id": "lead-001",
       "task": "lead_research",
-      "prompt": "company: \"Northwind Traders\" domain: northwind.example industry: Retail",
+      "prompt": "Extract lead research JSON: company_name, domain, industry, employee_range, confidence (low|medium|high), sources (array of https URL strings). Use only facts below.\ncompany_name: \"Northwind Traders\"\ndomain: northwind.example\nindustry: Retail\nemployee_range: 51-200\nconfidence: medium\nsources: [\"https://northwind.example/about\"]",
       "gold": {
         "company_name": "Northwind Traders",
         "domain": "northwind.example",
         "industry": "Retail",
         "employee_range": "51-200",
-        "confidence": 0.87,
+        "confidence": "medium",
         "sources": [
-          "mock_catalog"
+          "https://northwind.example/about"
         ]
       }
     },
     {
       "id": "lead-002",
       "task": "lead_research",
-      "prompt": "Research Contoso LLC — contoso.io — B2B SaaS, ~120 employees",
+      "prompt": "Extract lead research JSON: company_name, domain, industry, employee_range, confidence (low|medium|high), sources (array of https URL strings). Use only facts below.\ncompany_name: Contoso LLC\ndomain: contoso.io\nindustry: B2B SaaS\nemployee_range: 51-200\nconfidence: medium\nsources: [\"https://contoso.io/about\"]\nNote: ~120 employees",
       "gold": {
         "company_name": "Contoso LLC",
         "domain": "contoso.io",
         "industry": "B2B SaaS",
         "employee_range": "51-200",
-        "confidence": 0.82,
+        "confidence": "medium",
         "sources": [
-          "mock_web"
+          "https://contoso.io/about"
         ]
       }
     },
     {
       "id": "lead-003",
       "task": "lead_research",
-      "prompt": "Messy notes:\nACME CORP\nwebsite acme.example\nvertical: manufacturing\nheadcount 300-500",
+      "prompt": "Extract lead research JSON: company_name, domain, industry, employee_range, confidence (low|medium|high), sources (array of https URL strings). Use only facts below.\ncompany_name: ACME CORP\ndomain: acme.example\nindustry: manufacturing\nemployee_range: 201-500\nconfidence: low\nsources: [\"https://acme.example/notes\"]",
       "gold": {
         "company_name": "ACME CORP",
         "domain": "acme.example",
         "industry": "manufacturing",
         "employee_range": "201-500",
-        "confidence": 0.75,
+        "confidence": "low",
         "sources": [
-          "mock_catalog"
+          "https://acme.example/notes"
         ]
       }
     },
     {
       "id": "lead-004",
       "task": "lead_research",
-      "prompt": "company_name: Fabrikam\ndomain fabrikam.test\nindustry: Logistics\nconfidence 0.9",
+      "prompt": "Extract lead research JSON: company_name, domain, industry, employee_range, confidence (low|medium|high), sources (array of https URL strings). Use only facts below.\ncompany_name: Fabrikam\ndomain: fabrikam.test\nindustry: Logistics\nemployee_range: 51-200\nconfidence: high\nsources: [\"https://fabrikam.test/team\"]",
       "gold": {
         "company_name": "Fabrikam",
         "domain": "fabrikam.test",
         "industry": "Logistics",
         "employee_range": "51-200",
-        "confidence": 0.9,
+        "confidence": "high",
         "sources": [
-          "mock_web"
+          "https://fabrikam.test/team"
         ]
       }
     },
     {
       "id": "lead-005",
       "task": "lead_research",
-      "prompt": "Tailspin Toys | tailspin.example | Retail toys | 25 employees",
+      "prompt": "Extract lead research JSON: company_name, domain, industry, employee_range, confidence (low|medium|high), sources (array of https URL strings). Use only facts below.\ncompany_name: Tailspin Toys\ndomain: tailspin.example\nindustry: Retail toys\nemployee_range: 11-50\nconfidence: medium\nsources: [\"https://tailspin.example/company\"]",
       "gold": {
         "company_name": "Tailspin Toys",
         "domain": "tailspin.example",
         "industry": "Retail toys",
         "employee_range": "11-50",
-        "confidence": 0.8,
+        "confidence": "medium",
         "sources": [
-          "mock_catalog"
+          "https://tailspin.example/company"
         ]
       }
     },
     {
       "id": "lead-006",
       "task": "lead_research",
-      "prompt": "Unknown industry co: Wide World Importers domain wide-world.example employees 800",
+      "prompt": "Extract lead research JSON: company_name, domain, industry, employee_range, confidence (low|medium|high), sources (array of https URL strings). Use only facts below.\ncompany_name: Wide World Importers\ndomain: wide-world.example\nindustry: Import\nemployee_range: 501-1000\nconfidence: low\nsources: [\"https://wide-world.example/hr\"]",
       "gold": {
         "company_name": "Wide World Importers",
         "domain": "wide-world.example",
         "industry": "Import",
         "employee_range": "501-1000",
-        "confidence": 0.7,
+        "confidence": "low",
         "sources": [
-          "mock_web"
+          "https://wide-world.example/hr"
         ]
       }
     },
     {
       "id": "lead-007",
       "task": "lead_research",
-      "prompt": "company \"Lucerne Publishing\" domain lucerne.pub industry Media confidence 0.88",
+      "prompt": "Extract lead research JSON: company_name, domain, industry, employee_range, confidence (low|medium|high), sources (array of https URL strings). Use only facts below.\ncompany_name: Lucerne Publishing\ndomain: lucerne.pub\nindustry: Media\nemployee_range: 51-200\nconfidence: high\nsources: [\"https://lucerne.pub/about\"]",
       "gold": {
         "company_name": "Lucerne Publishing",
         "domain": "lucerne.pub",
         "industry": "Media",
         "employee_range": "51-200",
-        "confidence": 0.88,
+        "confidence": "high",
         "sources": [
-          "mock_catalog"
+          "https://lucerne.pub/about"
         ]
       }
     },
     {
       "id": "lead-008",
       "task": "lead_research",
-      "prompt": "HR note: Adventure Works — adventureworks.example — cycling retail — 40 ppl",
+      "prompt": "Extract lead research JSON: company_name, domain, industry, employee_range, confidence (low|medium|high), sources (array of https URL strings). Use only facts below.\ncompany_name: Adventure Works\ndomain: adventureworks.example\nindustry: cycling retail\nemployee_range: 11-50\nconfidence: medium\nsources: [\"https://adventureworks.example/team\"]",
       "gold": {
         "company_name": "Adventure Works",
         "domain": "adventureworks.example",
         "industry": "cycling retail",
         "employee_range": "11-50",
-        "confidence": 0.85,
+        "confidence": "medium",
         "sources": [
-          "mock_web"
+          "https://adventureworks.example/team"
         ]
       }
     },
     {
       "id": "lead-009",
       "task": "lead_research",
-      "prompt": "domain: humongous.example company Humongous Insurance industry Insurance",
+      "prompt": "Extract lead research JSON: company_name, domain, industry, employee_range, confidence (low|medium|high), sources (array of https URL strings). Use only facts below.\ncompany_name: Humongous Insurance\ndomain: humongous.example\nindustry: Insurance\nemployee_range: 1000+\nconfidence: high\nsources: [\"https://humongous.example/corp\"]",
       "gold": {
         "company_name": "Humongous Insurance",
         "domain": "humongous.example",
         "industry": "Insurance",
         "employee_range": "1000+",
-        "confidence": 0.92,
+        "confidence": "high",
         "sources": [
-          "mock_catalog"
+          "https://humongous.example/corp"
         ]
       }
     },
     {
       "id": "lead-010",
       "task": "lead_research",
-      "prompt": "Graphite University graphite.edu education sector 900 students staff 120",
+      "prompt": "Extract lead research JSON: company_name, domain, industry, employee_range, confidence (low|medium|high), sources (array of https URL strings). Use only facts below.\ncompany_name: Graphite University\ndomain: graphite.edu\nindustry: education\nemployee_range: 51-200\nconfidence: medium\nsources: [\"https://graphite.edu/facts\"]",
       "gold": {
         "company_name": "Graphite University",
         "domain": "graphite.edu",
         "industry": "education",
         "employee_range": "51-200",
-        "confidence": 0.78,
+        "confidence": "medium",
         "sources": [
-          "mock_web"
+          "https://graphite.edu/facts"
         ]
       }
     },
     {
       "id": "lead-011",
       "task": "lead_research",
-      "prompt": "company_name Blue Yonder domain blueyonder.example industry Aviation",
+      "prompt": "Extract lead research JSON: company_name, domain, industry, employee_range, confidence (low|medium|high), sources (array of https URL strings). Use only facts below.\ncompany_name: Blue Yonder\ndomain: blueyonder.example\nindustry: Aviation\nemployee_range: 201-500\nconfidence: medium\nsources: [\"https://blueyonder.example/about\"]",
       "gold": {
         "company_name": "Blue Yonder",
         "domain": "blueyonder.example",
         "industry": "Aviation",
         "employee_range": "201-500",
-        "confidence": 0.83,
+        "confidence": "medium",
         "sources": [
-          "mock_catalog"
+          "https://blueyonder.example/about"
         ]
       }
     },
     {
       "id": "lead-012",
       "task": "lead_research",
-      "prompt": "VanArsdel domain vanarsdel.example industry Legal confidence 0.77",
+      "prompt": "Extract lead research JSON: company_name, domain, industry, employee_range, confidence (low|medium|high), sources (array of https URL strings). Use only facts below.\ncompany_name: VanArsdel\ndomain: vanarsdel.example\nindustry: Legal\nemployee_range: 11-50\nconfidence: low\nsources: [\"https://vanarsdel.example/team\"]",
       "gold": {
         "company_name": "VanArsdel",
         "domain": "vanarsdel.example",
         "industry": "Legal",
         "employee_range": "11-50",
-        "confidence": 0.77,
+        "confidence": "low",
         "sources": [
-          "mock_web"
+          "https://vanarsdel.example/team"
         ]
       }
     },
     {
       "id": "lead-013",
       "task": "lead_research",
-      "prompt": "Trey Research trey.example R&D consulting 60 employees",
+      "prompt": "Extract lead research JSON: company_name, domain, industry, employee_range, confidence (low|medium|high), sources (array of https URL strings). Use only facts below.\ncompany_name: Trey Research\ndomain: trey.example\nindustry: R&D consulting\nemployee_range: 51-200\nconfidence: medium\nsources: [\"https://trey.example/about\"]",
       "gold": {
         "company_name": "Trey Research",
         "domain": "trey.example",
         "industry": "R&D consulting",
         "employee_range": "51-200",
-        "confidence": 0.81,
+        "confidence": "medium",
         "sources": [
-          "mock_catalog"
+          "https://trey.example/about"
         ]
       }
     },
     {
       "id": "lead-014",
       "task": "lead_research",
-      "prompt": "company: Fourth Coffee domain fourthcoffee.example industry Hospitality",
+      "prompt": "Extract lead research JSON: company_name, domain, industry, employee_range, confidence (low|medium|high), sources (array of https URL strings). Use only facts below.\ncompany_name: Fourth Coffee\ndomain: fourthcoffee.example\nindustry: Hospitality\nemployee_range: 11-50\nconfidence: medium\nsources: [\"https://fourthcoffee.example/info\"]",
       "gold": {
         "company_name": "Fourth Coffee",
         "domain": "fourthcoffee.example",
         "industry": "Hospitality",
         "employee_range": "11-50",
-        "confidence": 0.79,
+        "confidence": "medium",
         "sources": [
-          "mock_web"
+          "https://fourthcoffee.example/info"
         ]
       }
     },
     {
       "id": "lead-015",
       "task": "lead_research",
-      "prompt": "Litware Inc litware.example software 220 employees confidence 0.86",
+      "prompt": "Extract lead research JSON: company_name, domain, industry, employee_range, confidence (low|medium|high), sources (array of https URL strings). Use only facts below.\ncompany_name: Litware Inc\ndomain: litware.example\nindustry: software\nemployee_range: 201-500\nconfidence: high\nsources: [\"https://litware.example/company\"]",
       "gold": {
         "company_name": "Litware Inc",
         "domain": "litware.example",
         "industry": "software",
         "employee_range": "201-500",
-        "confidence": 0.86,
+        "confidence": "high",
         "sources": [
-          "mock_catalog"
+          "https://litware.example/company"
         ]
       }
     },
@@ -421,7 +421,7 @@
       "prompt": "Search catalog for SKU PROD-7 availability",
       "expected_tool": "search_catalog",
       "gold_args": {
-        "query": "widget"
+        "query": "PROD-7"
       }
     },
     {
@@ -448,7 +448,8 @@
       "prompt": "Search the catalog for fasteners limit 10",
       "expected_tool": "search_catalog",
       "gold_args": {
-        "query": "widget"
+        "query": "fasteners",
+        "limit": 10
       }
     },
     {

@@ -96,15 +96,15 @@ Optional: `pnpm exec tsx evals/runEval.ts --provider minimax --repeats 3 --seed 
 
 ### Methodology (shared)
 
-| Parameter | Mock (`pnpm eval:mock`) | Live MiniMax v1 (archived) | Live MiniMax v2 |
-|-----------|-------------------------|----------------------------|-----------------|
-| Model | `mock` (deterministic) | `MiniMax-M3.1-Flash` | _**PLACEHOLDER — your rerun**_ |
+| Parameter | Mock (`pnpm eval:mock`) | Live v1/v2 (archived) | Live v3 |
+|-----------|-------------------------|----------------------|---------|
+| Model | `mock` (deterministic) | `MiniMax-M3.1-Flash` | _**PLACEHOLDER — your rerun after this commit**_ |
 | Base URL | n/a | `https://api.minimax.io/v1` | _placeholder_ |
-| Cases × repeats | 42 × 3 = **126 runs/mode** | 42 × 3 = **126 runs/mode** | _placeholder_ |
+| Cases × repeats | 42 × 3 = **126 runs/mode** | 126 runs/mode | _placeholder_ |
 | Global seed | **42** | **42** | _placeholder_ |
-| Per-case fault seed | `deriveCaseSeed(42, caseId, repeat)` | same runner; live uses lighter injection profile | _placeholder_ |
-| Scoring | Mock: match mock baseline output; live: `evals/goldCases.ts` field values | Prompt-derived gold keys/values + schema | _placeholder_ |
-| Hardened attempt timeout | 4s (mock) | 10s (v1; caused many timeouts) | **30s default** in current code |
+| Per-case fault seed | `deriveCaseSeed(42, caseId, repeat)` | same | _placeholder_ |
+| Scoring | Mock: value match vs mock baseline; live: `evals/goldCases.ts` (derivable fields only) | v2 scored unfair gold (see below) | _placeholder_ |
+| Attempt timeout (naive + hardened) | 4s mock / 30s live | v2: hardened 30s, naive unbounded → unfair latency | both modes use same timeout |
 
 **Mock fault rates** (independent probabilities per provider call):
 

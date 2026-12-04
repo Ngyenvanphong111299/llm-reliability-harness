@@ -81,6 +81,14 @@ interface FaultStats {
   faultsRecovered: number;
   unrecoveredFailures: number;
   circuitFallbackCalls: number;
+  timeoutEvents: number;
+}
+
+interface PairwiseStats {
+  bothPass: number;
+  bothFail: number;
+  recovered: number;
+  regressed: number;
 }
 
 interface EvalReport {
@@ -109,6 +117,7 @@ interface EvalReport {
     naive: Record<TaskBucket, { runs: number; pass: number; passRate: number; avgAttempts: number; totalTokens: number }>;
     hardened: Record<TaskBucket, { runs: number; pass: number; passRate: number; avgAttempts: number; totalTokens: number }>;
   };
+  pairwise: PairwiseStats;
 }
 
 function parseArgs(): { provider: string; repeats: number; seed: number } {
@@ -250,14 +259,16 @@ async function runCaseNaive(
   mockGold?: unknown,
 ): Promise<RunMetrics> {
   const provider = stack.provider;
+  const attemptTimeoutMs = liveAttemptTimeoutMs(providerName);
   let r;
   if (c.task === "product_extraction") {
-    r = await runProductExtractionNaive(c.prompt, { provider });
+    r = await runProductExtractionNaive(c.prompt, { provider, attemptTimeoutMs });
   } else if (c.task === "lead_research") {
-    r = await runLeadResearchNaive(c.prompt, { provider });
+    r = await runLeadResearchNaive(c.prompt, { provider, attemptTimeoutMs });
   } else {
     r = await runAgentToolsNaive(c.prompt, [searchCatalogTool, createDraftEmailTool], {
       provider,
+      attemptTimeoutMs,
     });
   }
   const ok = scoreForEval(providerName, c, r.data, r.success, mockGold);
@@ -337,12 +348,38 @@ function faultStatsFromTraces(
     0,
   );
 
+  const timeoutEvents = traces.filter(
+    (t) => t.error_class === "timeout" || /timeout|aborted/i.test(String(t.detail ?? "")),
+  ).length;
+
   return {
     faultsCaught,
     faultsRecovered,
     unrecoveredFailures: hardenedRuns.filter((r) => !r.success).length,
     circuitFallbackCalls,
+    timeoutEvents,
   };
+}
+
+function pairwiseStats(
+  naiveRuns: RunMetrics[],
+  hardenedRuns: RunMetrics[],
+): PairwiseStats {
+  const stats: PairwiseStats = {
+    bothPass: 0,
+    bothFail: 0,
+    recovered: 0,
+    regressed: 0,
+  };
+  for (let i = 0; i < naiveRuns.length; i++) {
+    const n = naiveRuns[i]!.success;
+    const h = hardenedRuns[i]!.success;
+    if (n && h) stats.bothPass += 1;
+    else if (!n && !h) stats.bothFail += 1;
+    else if (!n && h) stats.recovered += 1;
+    else stats.regressed += 1;
+  }
+  return stats;
 }
 
 async function loadTraceRecords(filePath: string): Promise<TraceRecord[]> {
@@ -379,6 +416,16 @@ function toMarkdown(report: EvalReport): string {
 | Runs recovered after ≥1 fault (excludes circuit-fallback wins) | ${h.faultStats.faultsRecovered} |
 | Unrecovered failures | ${h.faultStats.unrecoveredFailures} |
 | Circuit breaker fallback provider calls | ${h.faultStats.circuitFallbackCalls} |
+| Timeout-related trace events | ${h.faultStats.timeoutEvents} |
+
+## Pairwise (naive vs hardened, same case/repeat)
+
+| Outcome | Count |
+|---------|-------|
+| Both pass | ${report.pairwise.bothPass} |
+| Both fail | ${report.pairwise.bothFail} |
+| Recovered (naive fail → hardened pass) | ${report.pairwise.recovered} |
+| Regressed (naive pass → hardened fail) | ${report.pairwise.regressed} |
 
 ## Per-task success rate
 
@@ -506,6 +553,7 @@ async function main(): Promise<void> {
       naive: formatPerTask(taskStats(naiveRuns, cases)),
       hardened: formatPerTask(taskStats(hardenedRuns, cases)),
     },
+    pairwise: pairwiseStats(naiveRuns, hardenedRuns),
   };
 
   const stamp = new Date().toISOString().replace(/[:.]/g, "-");
@@ -519,7 +567,7 @@ async function main(): Promise<void> {
   console.log(`Naive pass rate: ${(naiveAgg.passRate * 100).toFixed(1)}%`);
   console.log(`Hardened pass rate: ${(hardenedAgg.passRate * 100).toFixed(1)}%`);
   console.log(
-    `Faults caught: ${faultStats.faultsCaught}, recovered: ${faultStats.faultsRecovered}, circuit fallbacks: ${faultStats.circuitFallbackCalls}`,
+    `Faults caught: ${faultStats.faultsCaught}, recovered: ${faultStats.faultsRecovered}, pairwise +${pairwiseStats(naiveRuns, hardenedRuns).recovered}/-${pairwiseStats(naiveRuns, hardenedRuns).regressed}`,
   );
 }
 
