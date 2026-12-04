@@ -3,7 +3,8 @@ dist/
 .env
 .env.local
 *.log
-evals/results/
+evals/results/traces/
+evals/results/*.jsonl
 coverage/
 .DS_Store
 *.tsbuildinfo

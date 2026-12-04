@@ -5,8 +5,11 @@ import type {
   ChatCompletionResponse,
   ProviderError,
 } from "../providers/types.js";
+import { PROMPT_VERSION } from "../constants.js";
 import { validateToolCalls } from "./toolValidation.js";
 import type { JsonlLogger } from "../tracing/jsonlLogger.js";
+import { classifyError } from "../tracing/errorClass.js";
+import type { IdempotencyStore } from "./idempotency.js";
 
 export interface PipelineOptions<T> {
   provider: ChatCompletionProvider;
@@ -16,6 +19,10 @@ export interface PipelineOptions<T> {
   repairModel?: string;
   logger?: JsonlLogger;
   runId?: string;
+  requestId?: string;
+  promptVersion?: string;
+  idempotencyKey?: string;
+  idempotencyStore?: IdempotencyStore;
 }
 
 export interface PipelineResult<T> {
@@ -24,6 +31,8 @@ export interface PipelineResult<T> {
   attempts: number;
   success: boolean;
   errors: string[];
+  totalLatencyMs: number;
+  totalTokens: number;
 }
 
 function sleep(ms: number, signal?: AbortSignal): Promise<void> {
@@ -65,6 +74,10 @@ function extractToolCalls(response: ChatCompletionResponse) {
   return response.choices[0]?.message?.tool_calls;
 }
 
+function usageTotals(response: ChatCompletionResponse | null): number {
+  return response?.usage?.total_tokens ?? 0;
+}
+
 async function withTimeout<T>(
   fn: (signal: AbortSignal) => Promise<T>,
   timeoutMs: number,
@@ -78,6 +91,40 @@ async function withTimeout<T>(
   }
 }
 
+async function logAttempt(
+  options: PipelineOptions<unknown>,
+  fields: {
+    attempt: number;
+    model: string;
+    latencyMs: number;
+    response: ChatCompletionResponse | null;
+    errorClass?: string;
+    finalOutcome?: "success" | "failure" | "in_progress";
+    event: string;
+    detail?: unknown;
+  },
+): Promise<void> {
+  if (!options.logger) return;
+  const requestId = options.requestId ?? options.runId ?? "unknown";
+  await options.logger.log({
+    request_id: requestId,
+    prompt_version: options.promptVersion ?? PROMPT_VERSION,
+    run_id: options.runId,
+    attempt: fields.attempt,
+    event: fields.event,
+    model: fields.model,
+    provider: options.provider.name,
+    latency_ms: fields.latencyMs,
+    prompt_tokens: fields.response?.usage?.prompt_tokens,
+    completion_tokens: fields.response?.usage?.completion_tokens,
+    total_tokens: fields.response?.usage?.total_tokens,
+    error_class: fields.errorClass,
+    retry_count: fields.attempt,
+    final_outcome: fields.finalOutcome ?? "in_progress",
+    detail: fields.detail,
+  });
+}
+
 export async function runHardenedPipeline<T>(
   request: ChatCompletionRequest,
   options: PipelineOptions<T>,
@@ -87,6 +134,28 @@ export async function runHardenedPipeline<T>(
   const errors: string[] = [];
   let lastRaw: ChatCompletionResponse | null = null;
   let attempt = 0;
+  let totalLatencyMs = 0;
+  let totalTokens = 0;
+
+  if (options.idempotencyKey && options.idempotencyStore) {
+    const cached = await options.idempotencyStore.get(options.idempotencyKey);
+    if (cached) {
+      try {
+        const data = JSON.parse(cached) as T;
+        return {
+          data,
+          raw: null,
+          attempts: 0,
+          success: true,
+          errors: [],
+          totalLatencyMs: 0,
+          totalTokens: 0,
+        };
+      } catch {
+        /* ignore corrupt cache */
+      }
+    }
+  }
 
   const messages = [...request.messages];
 
@@ -95,20 +164,34 @@ export async function runHardenedPipeline<T>(
       ...request,
       messages,
     };
+    const attemptStart = Date.now();
 
     try {
       const response = await withTimeout(
         (signal) => options.provider.complete(req, signal),
         timeoutMs,
       );
+      const latencyMs = Date.now() - attemptStart;
+      totalLatencyMs += latencyMs;
       lastRaw = response;
+      totalTokens += usageTotals(response);
 
       const toolResult = validateToolCalls(
         extractToolCalls(response),
         request.tools,
       );
       if (!toolResult.ok) {
+        const errMsg = toolResult.errors.join("; ");
         errors.push(...toolResult.errors);
+        await logAttempt(options, {
+          attempt,
+          model: response.model,
+          latencyMs,
+          response,
+          errorClass: "tool_error",
+          event: "validation_error",
+          detail: toolResult.errors,
+        });
         if (attempt < maxRetries) {
           messages.push({
             role: "assistant",
@@ -119,7 +202,7 @@ export async function runHardenedPipeline<T>(
           });
           messages.push({
             role: "user",
-            content: `Fix tool errors: ${toolResult.errors.join("; ")}. Use only declared tools with valid JSON arguments.`,
+            content: `Fix tool errors: ${errMsg}. Use only declared tools with valid JSON arguments.`,
           });
           await sleep(backoffMs(attempt));
           continue;
@@ -128,25 +211,43 @@ export async function runHardenedPipeline<T>(
       }
 
       if (toolResult.calls.length > 0) {
-        options.logger?.log({
-          run_id: options.runId ?? "unknown",
+        await logAttempt(options, {
           attempt,
+          model: response.model,
+          latencyMs,
+          response,
           event: "tool_calls_valid",
-          provider: options.provider.name,
-          detail: toolResult.calls,
+          finalOutcome: "success",
         });
+        const data = toolResult.calls as unknown as T;
+        if (options.idempotencyKey && options.idempotencyStore) {
+          await options.idempotencyStore.set(
+            options.idempotencyKey,
+            JSON.stringify(data),
+          );
+        }
         return {
-          data: toolResult.calls as unknown as T,
+          data,
           raw: response,
           attempts: attempt + 1,
           success: true,
           errors,
+          totalLatencyMs,
+          totalTokens,
         };
       }
 
       const content = extractContent(response).trim();
       if (!content) {
         errors.push("Empty model response");
+        await logAttempt(options, {
+          attempt,
+          model: response.model,
+          latencyMs,
+          response,
+          errorClass: "empty_response",
+          event: "validation_error",
+        });
         if (attempt < maxRetries) {
           messages.push({
             role: "user",
@@ -163,6 +264,15 @@ export async function runHardenedPipeline<T>(
         parsed = JSON.parse(content);
       } catch {
         errors.push("Invalid JSON in response");
+        await logAttempt(options, {
+          attempt,
+          model: response.model,
+          latencyMs,
+          response,
+          errorClass: "invalid_json",
+          event: "validation_error",
+          detail: content.slice(0, 200),
+        });
         if (attempt < maxRetries) {
           messages.push({
             role: "user",
@@ -176,11 +286,21 @@ export async function runHardenedPipeline<T>(
 
       const validated = options.schema.safeParse(parsed);
       if (!validated.success) {
-        errors.push(validated.error.message);
+        const msg = validated.error.message;
+        errors.push(msg);
+        await logAttempt(options, {
+          attempt,
+          model: response.model,
+          latencyMs,
+          response,
+          errorClass: "schema_validation",
+          event: "validation_error",
+          detail: msg,
+        });
         if (attempt < maxRetries) {
           messages.push({
             role: "user",
-            content: `Schema validation failed: ${validated.error.message}. Return corrected JSON.`,
+            content: `Schema validation failed: ${msg}. Return corrected JSON.`,
           });
           await sleep(backoffMs(attempt));
           continue;
@@ -188,12 +308,21 @@ export async function runHardenedPipeline<T>(
         break;
       }
 
-      options.logger?.log({
-        run_id: options.runId ?? "unknown",
+      await logAttempt(options, {
         attempt,
+        model: response.model,
+        latencyMs,
+        response,
         event: "success",
-        provider: options.provider.name,
+        finalOutcome: "success",
       });
+
+      if (options.idempotencyKey && options.idempotencyStore) {
+        await options.idempotencyStore.set(
+          options.idempotencyKey,
+          JSON.stringify(validated.data),
+        );
+      }
 
       return {
         data: validated.data,
@@ -201,15 +330,22 @@ export async function runHardenedPipeline<T>(
         attempts: attempt + 1,
         success: true,
         errors,
+        totalLatencyMs,
+        totalTokens,
       };
     } catch (err) {
+      const latencyMs = Date.now() - attemptStart;
+      totalLatencyMs += latencyMs;
       const msg = err instanceof Error ? err.message : String(err);
       errors.push(msg);
-      options.logger?.log({
-        run_id: options.runId ?? "unknown",
+      const errorClass = classifyError(msg);
+      await logAttempt(options, {
         attempt,
-        event: "error",
-        provider: options.provider.name,
+        model: request.model,
+        latencyMs,
+        response: lastRaw,
+        errorClass,
+        event: "provider_error",
         detail: msg,
       });
 
@@ -225,12 +361,25 @@ export async function runHardenedPipeline<T>(
     }
   }
 
+  await logAttempt(options, {
+    attempt,
+    model: request.model,
+    latencyMs: 0,
+    response: lastRaw,
+    errorClass: errors.length ? classifyError(errors[errors.length - 1]!) : "other",
+    event: "pipeline_exhausted",
+    finalOutcome: "failure",
+    detail: errors,
+  });
+
   return {
     data: null,
     raw: lastRaw,
     attempts: attempt + 1,
     success: false,
     errors,
+    totalLatencyMs,
+    totalTokens,
   };
 }
 
@@ -238,6 +387,7 @@ export async function runNaiveCompletion(
   request: ChatCompletionRequest,
   provider: ChatCompletionProvider,
 ): Promise<PipelineResult<unknown>> {
+  const start = Date.now();
   try {
     const raw = await provider.complete(request);
     const toolCalls = extractToolCalls(raw);
@@ -252,6 +402,8 @@ export async function runNaiveCompletion(
         attempts: 1,
         success: true,
         errors: [],
+        totalLatencyMs: Date.now() - start,
+        totalTokens: usageTotals(raw),
       };
     }
     const content = raw.choices[0]?.message?.content ?? "";
@@ -262,6 +414,8 @@ export async function runNaiveCompletion(
       attempts: 1,
       success: true,
       errors: [],
+      totalLatencyMs: Date.now() - start,
+      totalTokens: usageTotals(raw),
     };
   } catch (err) {
     return {
@@ -270,6 +424,8 @@ export async function runNaiveCompletion(
       attempts: 1,
       success: false,
       errors: [err instanceof Error ? err.message : String(err)],
+      totalLatencyMs: Date.now() - start,
+      totalTokens: 0,
     };
   }
 }
