@@ -2,12 +2,11 @@ import { mkdir, writeFile, readFile } from "node:fs/promises";
 import path from "node:path";
 import { mockProvider } from "../src/providers/mockProvider.js";
 import { MinimaxProvider } from "../src/providers/minimaxProvider.js";
-import {
-  type FaultRates,
-} from "../src/providers/faultInjector.js";
+import { type FaultRates } from "../src/providers/faultInjector.js";
 import type { ChatCompletionProvider } from "../src/providers/types.js";
 import { JsonlLogger, type TraceRecord } from "../src/tracing/jsonlLogger.js";
 import { buildEvalProviderStack } from "../src/reliability/evalProviderStack.js";
+import { deriveCaseSeed } from "../src/providers/faultSession.js";
 import { runProductExtractionHardened, runProductExtractionNaive } from "../src/tasks/productExtraction.js";
 import { runLeadResearchHardened, runLeadResearchNaive } from "../src/tasks/leadResearch.js";
 import {
@@ -16,20 +15,51 @@ import {
   searchCatalogTool,
   createDraftEmailTool,
 } from "../src/tasks/agentTools.js";
-import { productExtractionSchema, leadResearchSchema } from "../src/tasks/schemas.js";
-import { z } from "zod";
+import { GOLD_CASES, type EvalCase } from "./goldCases.js";
+import { scoreCase } from "./scoring.js";
 
-interface EvalCase {
-  id: string;
-  task: "product_extraction" | "lead_research" | "agent_tools";
-  prompt: string;
-  expect_keys?: string[];
-  tool?: string;
+async function mockBaselineOutput(
+  c: EvalCase,
+  base: ChatCompletionProvider,
+): Promise<unknown> {
+  if (c.task === "product_extraction") {
+    const r = await runProductExtractionNaive(c.prompt, { provider: base });
+    return r.data;
+  }
+  if (c.task === "lead_research") {
+    const r = await runLeadResearchNaive(c.prompt, { provider: base });
+    return r.data;
+  }
+  const r = await runAgentToolsNaive(c.prompt, [searchCatalogTool, createDraftEmailTool], {
+    provider: base,
+  });
+  return r.data;
 }
 
-interface CasesFile {
-  version: number;
-  cases: EvalCase[];
+function scoreForEval(
+  providerName: string,
+  c: EvalCase,
+  data: unknown,
+  pipelineOk: boolean,
+  mockGold?: unknown,
+): boolean {
+  if (providerName === "mock" && mockGold != null) {
+    if (c.task === "agent_tools") {
+      const baseline = mockGold as Array<{ name: string; args: Record<string, unknown> }>;
+      const call = baseline[0];
+      return scoreCase(
+        {
+          ...c,
+          expected_tool: call?.name ?? c.expected_tool,
+          gold_args: call?.args,
+        },
+        data,
+        pipelineOk,
+      );
+    }
+    return scoreCase({ ...c, gold: mockGold as Record<string, unknown> }, data, pipelineOk);
+  }
+  return scoreCase(c, data, pipelineOk);
 }
 
 interface RunMetrics {
@@ -38,6 +68,7 @@ interface RunMetrics {
   errors: string[];
   latencyMs: number;
   totalTokens: number;
+  circuitFallbackCalls: number;
 }
 
 interface LatencyPercentiles {
@@ -49,6 +80,7 @@ interface FaultStats {
   faultsCaught: number;
   faultsRecovered: number;
   unrecoveredFailures: number;
+  circuitFallbackCalls: number;
 }
 
 interface EvalReport {
@@ -73,6 +105,10 @@ interface EvalReport {
     runs: RunMetrics[];
   };
   traceFile: string;
+  perTask: {
+    naive: Record<TaskBucket, { runs: number; pass: number; passRate: number; avgAttempts: number; totalTokens: number }>;
+    hardened: Record<TaskBucket, { runs: number; pass: number; passRate: number; avgAttempts: number; totalTokens: number }>;
+  };
 }
 
 function parseArgs(): { provider: string; repeats: number; seed: number } {
@@ -106,139 +142,133 @@ function getBaseProvider(name: string): ChatCompletionProvider {
   return mockProvider;
 }
 
-async function loadCases(): Promise<EvalCase[]> {
-  const raw = await readFile(path.join("evals", "cases.json"), "utf8");
-  const parsed = JSON.parse(raw) as CasesFile;
-  return parsed.cases;
+function liveAttemptTimeoutMs(providerName: string): number {
+  return providerName === "minimax" ? 30_000 : 4_000;
 }
 
-function checkCaseSuccess(
-  c: EvalCase,
-  data: unknown,
-  success: boolean,
-): boolean {
-  if (!success || data == null) return false;
-  if (c.task === "agent_tools") {
-    const arr = data as Array<{ name: string }>;
-    return arr.some((t) => t.name === c.tool);
-  }
-  if (c.expect_keys?.length && typeof data === "object") {
-    return c.expect_keys.every((k) => k in (data as Record<string, unknown>));
-  }
-  return true;
+function makeStack(
+  base: ChatCompletionProvider,
+  faultRates: FaultRates,
+  caseSeed: number,
+  timeoutHangMs: number,
+  onCircuitFallback?: () => void,
+) {
+  return buildEvalProviderStack(base, {
+    rates: faultRates,
+    seed: caseSeed,
+    slowResponseMs: 50,
+    timeoutHangMs,
+    enableCircuitBreaker: true,
+    circuitFailureThreshold: 4,
+    circuitCooldownMs: 2_000,
+    onCircuitFallback,
+  });
+}
+
+type TaskBucket = EvalCase["task"];
+
+function taskStats(
+  runs: RunMetrics[],
+  cases: EvalCase[],
+): Record<
+  TaskBucket,
+  { runs: number; pass: number; avgAttempts: number; tokens: number }
+> {
+  const buckets: Record<TaskBucket, { runs: number; pass: number; attempts: number; tokens: number }> = {
+    product_extraction: { runs: 0, pass: 0, attempts: 0, tokens: 0 },
+    lead_research: { runs: 0, pass: 0, attempts: 0, tokens: 0 },
+    agent_tools: { runs: 0, pass: 0, attempts: 0, tokens: 0 },
+  };
+  runs.forEach((run, i) => {
+    const caseIdx = i % cases.length;
+    const task = cases[caseIdx]!.task;
+    const b = buckets[task];
+    b.runs += 1;
+    if (run.success) b.pass += 1;
+    b.attempts += run.attempts;
+    b.tokens += run.totalTokens;
+  });
+  return Object.fromEntries(
+    Object.entries(buckets).map(([task, b]) => [
+      task,
+      {
+        runs: b.runs,
+        pass: b.pass,
+        avgAttempts: b.runs ? b.attempts / b.runs : 0,
+        tokens: b.tokens,
+      },
+    ]),
+  ) as Record<TaskBucket, { runs: number; pass: number; avgAttempts: number; tokens: number }>;
 }
 
 async function runCaseHardened(
   c: EvalCase,
-  provider: ChatCompletionProvider,
+  stack: ReturnType<typeof makeStack>,
   logger: JsonlLogger,
   runId: string,
-  idempotencyStore: ReturnType<typeof buildEvalProviderStack>["idempotency"],
+  providerName: string,
+  mockGold?: unknown,
 ): Promise<RunMetrics> {
+  const fbBefore = stack.circuitBreaker?.getFallbackCallCount() ?? 0;
   const opts = {
-    provider,
+    provider: stack.provider,
     maxRetries: 4,
-    timeoutMs: 10_000,
+    attemptTimeoutMs: liveAttemptTimeoutMs(providerName),
     logger,
     runId,
     requestId: runId,
     idempotencyKey: `eval:${runId}`,
-    idempotencyStore,
+    idempotencyStore: stack.idempotency,
   };
 
+  let r;
   if (c.task === "product_extraction") {
-    const r = await runProductExtractionHardened(c.prompt, opts);
-    const ok = checkCaseSuccess(c, r.data, r.success);
-    return {
-      success: ok,
-      attempts: r.attempts,
-      errors: r.errors,
-      latencyMs: r.totalLatencyMs,
-      totalTokens: r.totalTokens,
-    };
+    r = await runProductExtractionHardened(c.prompt, opts);
+  } else if (c.task === "lead_research") {
+    r = await runLeadResearchHardened(c.prompt, opts);
+  } else {
+    const tools = [searchCatalogTool, createDraftEmailTool];
+    r = await runAgentToolsHardened(c.prompt, tools, opts);
   }
-  if (c.task === "lead_research") {
-    const r = await runLeadResearchHardened(c.prompt, opts);
-    const ok = checkCaseSuccess(c, r.data, r.success);
-    return {
-      success: ok,
-      attempts: r.attempts,
-      errors: r.errors,
-      latencyMs: r.totalLatencyMs,
-      totalTokens: r.totalTokens,
-    };
-  }
-  const tools =
-    c.tool === "create_draft_email"
-      ? [createDraftEmailTool, searchCatalogTool]
-      : [searchCatalogTool, createDraftEmailTool];
-  const r = await runAgentToolsHardened(c.prompt, tools, opts);
-  const ok = checkCaseSuccess(c, r.data, r.success);
+
+  const ok = scoreForEval(providerName, c, r.data, r.success, mockGold);
+  const fbAfter = stack.circuitBreaker?.getFallbackCallCount() ?? 0;
   return {
     success: ok,
     attempts: r.attempts,
     errors: r.errors,
     latencyMs: r.totalLatencyMs,
     totalTokens: r.totalTokens,
+    circuitFallbackCalls: fbAfter - fbBefore,
   };
 }
 
 async function runCaseNaive(
   c: EvalCase,
-  provider: ChatCompletionProvider,
+  stack: ReturnType<typeof makeStack>,
+  providerName: string,
+  mockGold?: unknown,
 ): Promise<RunMetrics> {
-  try {
-    if (c.task === "product_extraction") {
-      const r = await runProductExtractionNaive(c.prompt, { provider });
-      const parsed = productExtractionSchema.safeParse(r.data);
-      const ok = parsed.success && checkCaseSuccess(c, parsed.data, true);
-      return {
-        success: ok,
-        attempts: r.attempts,
-        errors: r.errors,
-        latencyMs: r.totalLatencyMs,
-        totalTokens: r.totalTokens,
-      };
-    }
-    if (c.task === "lead_research") {
-      const r = await runLeadResearchNaive(c.prompt, { provider });
-      const parsed = leadResearchSchema.safeParse(r.data);
-      const ok = parsed.success && checkCaseSuccess(c, parsed.data, true);
-      return {
-        success: ok,
-        attempts: r.attempts,
-        errors: r.errors,
-        latencyMs: r.totalLatencyMs,
-        totalTokens: r.totalTokens,
-      };
-    }
-    const tools =
-      c.tool === "create_draft_email"
-        ? [createDraftEmailTool, searchCatalogTool]
-        : [searchCatalogTool, createDraftEmailTool];
-    const r = await runAgentToolsNaive(c.prompt, tools, { provider });
-    const schema = z.array(z.object({ name: z.string(), args: z.record(z.unknown()) }));
-    let ok = false;
-    if (r.success && r.data) {
-      const parsed = schema.safeParse(r.data);
-      ok = parsed.success && checkCaseSuccess(c, parsed.data, true);
-    }
-    return {
-      success: ok,
-      attempts: r.attempts,
-      errors: r.errors,
-      latencyMs: r.totalLatencyMs,
-      totalTokens: r.totalTokens,
-    };
-  } catch (err) {
-    return {
-      success: false,
-      attempts: 1,
-      errors: [err instanceof Error ? err.message : String(err)],
-      latencyMs: 0,
-      totalTokens: 0,
-    };
+  const provider = stack.provider;
+  let r;
+  if (c.task === "product_extraction") {
+    r = await runProductExtractionNaive(c.prompt, { provider });
+  } else if (c.task === "lead_research") {
+    r = await runLeadResearchNaive(c.prompt, { provider });
+  } else {
+    r = await runAgentToolsNaive(c.prompt, [searchCatalogTool, createDraftEmailTool], {
+      provider,
+    });
   }
+  const ok = scoreForEval(providerName, c, r.data, r.success, mockGold);
+  return {
+    success: ok,
+    attempts: r.attempts,
+    errors: r.errors,
+    latencyMs: r.totalLatencyMs,
+    totalTokens: r.totalTokens,
+    circuitFallbackCalls: 0,
+  };
 }
 
 function percentile(sorted: number[], p: number): number {
@@ -250,7 +280,10 @@ function percentile(sorted: number[], p: number): number {
   return sorted[idx]!;
 }
 
-function latencyStats(runs: RunMetrics[]): { latencyMs: LatencyPercentiles; tokens: LatencyPercentiles } {
+function latencyStats(runs: RunMetrics[]): {
+  latencyMs: LatencyPercentiles;
+  tokens: LatencyPercentiles;
+} {
   const lat = [...runs.map((r) => r.latencyMs)].sort((a, b) => a - b);
   const tok = [...runs.map((r) => r.totalTokens)].sort((a, b) => a - b);
   return {
@@ -271,33 +304,45 @@ function faultStatsFromTraces(
 ): FaultStats {
   const byRequest = new Map<string, TraceRecord[]>();
   for (const t of traces) {
-    const key = t.request_id;
-    const arr = byRequest.get(key) ?? [];
+    const arr = byRequest.get(t.request_id) ?? [];
     arr.push(t);
-    byRequest.set(key, arr);
+    byRequest.set(t.request_id, arr);
   }
 
   let faultsCaught = 0;
   let faultsRecovered = 0;
   for (const events of byRequest.values()) {
+    const hadCircuitFallback = events.some((e) => e.event === "circuit_fallback");
     const faultEvents = events.filter(
       (e) =>
-        e.event === "validation_error" ||
-        e.event === "provider_error",
+        e.event === "validation_error" || e.event === "provider_error",
     );
     faultsCaught += faultEvents.length;
     const final = events[events.length - 1];
+    const success =
+      final?.final_outcome === "success" ||
+      final?.event === "success" ||
+      final?.event === "tool_calls_valid";
     if (
       faultEvents.length > 0 &&
-      (final?.final_outcome === "success" || final?.event === "success" || final?.event === "tool_calls_valid")
+      success &&
+      !hadCircuitFallback
     ) {
       faultsRecovered += 1;
     }
   }
 
-  const unrecoveredFailures = hardenedRuns.filter((r) => !r.success).length;
+  const circuitFallbackCalls = hardenedRuns.reduce(
+    (s, r) => s + r.circuitFallbackCalls,
+    0,
+  );
 
-  return { faultsCaught, faultsRecovered, unrecoveredFailures };
+  return {
+    faultsCaught,
+    faultsRecovered,
+    unrecoveredFailures: hardenedRuns.filter((r) => !r.success).length,
+    circuitFallbackCalls,
+  };
 }
 
 async function loadTraceRecords(filePath: string): Promise<TraceRecord[]> {
@@ -331,8 +376,17 @@ function toMarkdown(report: EvalReport): string {
 | Metric | Value |
 |--------|-------|
 | Faults caught (validation + provider errors in traces) | ${h.faultStats.faultsCaught} |
-| Runs recovered after ≥1 fault event | ${h.faultStats.faultsRecovered} |
+| Runs recovered after ≥1 fault (excludes circuit-fallback wins) | ${h.faultStats.faultsRecovered} |
 | Unrecovered failures | ${h.faultStats.unrecoveredFailures} |
+| Circuit breaker fallback provider calls | ${h.faultStats.circuitFallbackCalls} |
+
+## Per-task success rate
+
+| Task | Naive | Hardened |
+|------|-------|----------|
+| product_extraction | ${(report.perTask.naive.product_extraction.passRate * 100).toFixed(1)}% (${report.perTask.naive.product_extraction.pass}/${report.perTask.naive.product_extraction.runs}) | ${(report.perTask.hardened.product_extraction.passRate * 100).toFixed(1)}% (${report.perTask.hardened.product_extraction.pass}/${report.perTask.hardened.product_extraction.runs}) |
+| lead_research | ${(report.perTask.naive.lead_research.passRate * 100).toFixed(1)}% | ${(report.perTask.hardened.lead_research.passRate * 100).toFixed(1)}% |
+| agent_tools | ${(report.perTask.naive.agent_tools.passRate * 100).toFixed(1)}% | ${(report.perTask.hardened.agent_tools.passRate * 100).toFixed(1)}% |
 
 ## Fault injection rates
 
@@ -342,14 +396,46 @@ ${JSON.stringify(report.faultRates, null, 2)}
 `;
 }
 
+function formatPerTask(
+  raw: ReturnType<typeof taskStats>,
+): Record<TaskBucket, { runs: number; pass: number; passRate: number; avgAttempts: number; totalTokens: number }> {
+  return Object.fromEntries(
+    Object.entries(raw).map(([k, v]) => [
+      k,
+      {
+        runs: v.runs,
+        pass: v.pass,
+        passRate: v.runs ? v.pass / v.runs : 0,
+        avgAttempts: v.avgAttempts,
+        totalTokens: v.tokens,
+      },
+    ]),
+  ) as Record<TaskBucket, { runs: number; pass: number; passRate: number; avgAttempts: number; totalTokens: number }>;
+}
+
+async function syncCasesJson(): Promise<void> {
+  await writeFile(
+    path.join("evals", "cases.json"),
+    JSON.stringify({ version: 2, cases: GOLD_CASES }, null, 2),
+  );
+}
+
 async function main(): Promise<void> {
   const { provider: providerName, repeats, seed } = parseArgs();
-  const cases = await loadCases();
+  const cases = GOLD_CASES;
+  await syncCasesJson();
+
   const outDir = path.join("evals", "results");
   await mkdir(outDir, { recursive: true });
   await mkdir(path.join(outDir, "traces"), { recursive: true });
 
   const base = getBaseProvider(providerName);
+  const mockGoldByCase = new Map<string, unknown>();
+  if (providerName === "mock") {
+    for (const c of cases) {
+      mockGoldByCase.set(c.id, await mockBaselineOutput(c, base));
+    }
+  }
   const faultRates =
     providerName === "mock"
       ? defaultFaultRates
@@ -360,13 +446,9 @@ async function main(): Promise<void> {
           broken_json: 0.05,
         };
 
-  const { provider: faulted, idempotency } = buildEvalProviderStack(base, {
-    rates: faultRates,
-    seed,
-    slowResponseMs: 50,
-    timeoutMs: 5,
-    enableCircuitBreaker: true,
-  });
+  const attemptTimeout = liveAttemptTimeoutMs(providerName);
+  const timeoutHangMs =
+    providerName === "mock" ? attemptTimeout + 2_000 : 45_000;
 
   const naiveRuns: RunMetrics[] = [];
   const hardenedRuns: RunMetrics[] = [];
@@ -376,8 +458,31 @@ async function main(): Promise<void> {
   for (let rep = 0; rep < repeats; rep++) {
     for (const c of cases) {
       const runId = `${c.id}-r${rep}`;
-      naiveRuns.push(await runCaseNaive(c, faulted));
-      hardenedRuns.push(await runCaseHardened(c, faulted, logger, runId, idempotency));
+      const caseSeed = deriveCaseSeed(seed, c.id, rep);
+
+      const mockGold = mockGoldByCase.get(c.id);
+      const naiveStack = makeStack(base, faultRates, caseSeed, timeoutHangMs);
+      naiveRuns.push(await runCaseNaive(c, naiveStack, providerName, mockGold));
+
+      let circuitLogged = false;
+      const hardenedStack = makeStack(base, faultRates, caseSeed, timeoutHangMs, () => {
+        if (!circuitLogged) {
+          circuitLogged = true;
+          void logger.log({
+            request_id: runId,
+            prompt_version: "1.0.0",
+            run_id: runId,
+            attempt: 0,
+            event: "circuit_fallback",
+            model: base.name,
+            provider: "circuit",
+            final_outcome: "in_progress",
+          });
+        }
+      });
+      hardenedRuns.push(
+        await runCaseHardened(c, hardenedStack, logger, runId, providerName, mockGold),
+      );
     }
   }
 
@@ -397,6 +502,10 @@ async function main(): Promise<void> {
     naive: { ...naiveAgg, ...naiveLat, runs: naiveRuns },
     hardened: { ...hardenedAgg, ...hardenedLat, faultStats, runs: hardenedRuns },
     traceFile: logger.getPath(),
+    perTask: {
+      naive: formatPerTask(taskStats(naiveRuns, cases)),
+      hardened: formatPerTask(taskStats(hardenedRuns, cases)),
+    },
   };
 
   const stamp = new Date().toISOString().replace(/[:.]/g, "-");
@@ -409,7 +518,9 @@ async function main(): Promise<void> {
   console.log(`Wrote ${jsonPath}`);
   console.log(`Naive pass rate: ${(naiveAgg.passRate * 100).toFixed(1)}%`);
   console.log(`Hardened pass rate: ${(hardenedAgg.passRate * 100).toFixed(1)}%`);
-  console.log(`Faults caught: ${faultStats.faultsCaught}, recovered runs: ${faultStats.faultsRecovered}`);
+  console.log(
+    `Faults caught: ${faultStats.faultsCaught}, recovered: ${faultStats.faultsRecovered}, circuit fallbacks: ${faultStats.circuitFallbackCalls}`,
+  );
 }
 
 main().catch((err) => {

@@ -1,452 +1,518 @@
 {
-  "version": 1,
+  "version": 2,
   "cases": [
     {
       "id": "prod-001",
       "task": "product_extraction",
-      "prompt": "Extract product SKU: PROD-0 price: $10.00 product: \"Widget 0\"",
-      "expect_keys": [
-        "sku",
-        "name",
-        "price_usd",
-        "category",
-        "in_stock"
-      ]
+      "prompt": "Extract product SKU: PROD-1 price: $12.00 product: \"Widget 1\"",
+      "gold": {
+        "sku": "PROD-1",
+        "name": "Widget 1",
+        "price_usd": 12,
+        "category": "hardware",
+        "in_stock": true
+      }
     },
     {
       "id": "prod-002",
       "task": "product_extraction",
-      "prompt": "Extract product SKU: PROD-1 price: $12.00 product: \"Widget 1\"",
-      "expect_keys": [
-        "sku",
-        "name",
-        "price_usd",
-        "category",
-        "in_stock"
-      ]
+      "prompt": "Item PROD-2 — Bolt Kit, USD 8.50, in stock, category: fasteners",
+      "gold": {
+        "sku": "PROD-2",
+        "name": "Bolt Kit",
+        "price_usd": 8.5,
+        "category": "fasteners",
+        "in_stock": true
+      }
     },
     {
       "id": "prod-003",
       "task": "product_extraction",
-      "prompt": "Extract product SKU: PROD-2 price: $14.00 product: \"Widget 2\"",
-      "expect_keys": [
-        "sku",
-        "name",
-        "price_usd",
-        "category",
-        "in_stock"
-      ]
+      "prompt": "Messy listing:\nSKU=PROD-3\nprice €19.00 (convert to USD 20.50)\nWidget C\nNOT in stock",
+      "gold": {
+        "sku": "PROD-3",
+        "name": "Widget C",
+        "price_usd": 20.5,
+        "category": "hardware",
+        "in_stock": false
+      }
     },
     {
       "id": "prod-004",
       "task": "product_extraction",
-      "prompt": "Extract product SKU: PROD-3 price: $16.00 product: \"Widget 3\"",
-      "expect_keys": [
-        "sku",
-        "name",
-        "price_usd",
-        "category",
-        "in_stock"
-      ]
+      "prompt": "JSON-ish: {\"sku\":\"PROD-4\",\"name\":\"Gasket\",\"price_usd\":4.25,\"category\":\"parts\",\"in_stock\":true}",
+      "gold": {
+        "sku": "PROD-4",
+        "name": "Gasket",
+        "price_usd": 4.25,
+        "category": "parts",
+        "in_stock": true
+      }
     },
     {
       "id": "prod-005",
       "task": "product_extraction",
-      "prompt": "Extract product SKU: PROD-4 price: $18.00 product: \"Widget 4\"",
-      "expect_keys": [
-        "sku",
-        "name",
-        "price_usd",
-        "category",
-        "in_stock"
-      ]
+      "prompt": "PROD-5 / Rubber Hose / $33 / hardware / available",
+      "gold": {
+        "sku": "PROD-5",
+        "name": "Rubber Hose",
+        "price_usd": 33,
+        "category": "hardware",
+        "in_stock": true
+      }
     },
     {
       "id": "prod-006",
       "task": "product_extraction",
-      "prompt": "Extract product SKU: PROD-5 price: $20.00 product: \"Widget 5\"",
-      "expect_keys": [
-        "sku",
-        "name",
-        "price_usd",
-        "category",
-        "in_stock"
-      ]
+      "prompt": "No explicit category line: SKU PROD-6, product: Valve, price $110.99, out of stock",
+      "gold": {
+        "sku": "PROD-6",
+        "name": "Valve",
+        "price_usd": 110.99,
+        "category": "hardware",
+        "in_stock": false
+      }
     },
     {
       "id": "prod-007",
       "task": "product_extraction",
-      "prompt": "Extract product SKU: PROD-6 price: $22.00 product: \"Widget 6\"",
-      "expect_keys": [
-        "sku",
-        "name",
-        "price_usd",
-        "category",
-        "in_stock"
-      ]
+      "prompt": "Table row | PROD-7 | Clamp | $6.00 | tools | yes |",
+      "gold": {
+        "sku": "PROD-7",
+        "name": "Clamp",
+        "price_usd": 6,
+        "category": "tools",
+        "in_stock": true
+      }
     },
     {
       "id": "prod-008",
       "task": "product_extraction",
-      "prompt": "Extract product SKU: PROD-7 price: $24.00 product: \"Widget 7\"",
-      "expect_keys": [
-        "sku",
-        "name",
-        "price_usd",
-        "category",
-        "in_stock"
-      ]
+      "prompt": "price: 15.50 USD, sku PROD-8, name \"Tape Roll\"",
+      "gold": {
+        "sku": "PROD-8",
+        "name": "Tape Roll",
+        "price_usd": 15.5,
+        "category": "hardware",
+        "in_stock": true
+      }
     },
     {
       "id": "prod-009",
       "task": "product_extraction",
-      "prompt": "Extract product SKU: PROD-8 price: $26.00 product: \"Widget 8\"",
-      "expect_keys": [
-        "sku",
-        "name",
-        "price_usd",
-        "category",
-        "in_stock"
-      ]
+      "prompt": "PROD-9 Widget D price $0.99 (clearance) in_stock false category clearance",
+      "gold": {
+        "sku": "PROD-9",
+        "name": "Widget D",
+        "price_usd": 0.99,
+        "category": "clearance",
+        "in_stock": false
+      }
     },
     {
       "id": "prod-010",
       "task": "product_extraction",
-      "prompt": "Extract product SKU: PROD-9 price: $28.00 product: \"Widget 9\"",
-      "expect_keys": [
-        "sku",
-        "name",
-        "price_usd",
-        "category",
-        "in_stock"
-      ]
+      "prompt": "Multi-currency note: PROD-10, Enamel Pin, list price GBP 5 → use price_usd 6.40, category gifts, in stock",
+      "gold": {
+        "sku": "PROD-10",
+        "name": "Enamel Pin",
+        "price_usd": 6.4,
+        "category": "gifts",
+        "in_stock": true
+      }
     },
     {
       "id": "prod-011",
       "task": "product_extraction",
-      "prompt": "Extract product SKU: PROD-10 price: $30.00 product: \"Widget 10\"",
-      "expect_keys": [
-        "sku",
-        "name",
-        "price_usd",
-        "category",
-        "in_stock"
-      ]
+      "prompt": "PROD-11 — description only: Steel Bracket $22 — category: structural — stocked",
+      "gold": {
+        "sku": "PROD-11",
+        "name": "Steel Bracket",
+        "price_usd": 22,
+        "category": "structural",
+        "in_stock": true
+      }
     },
     {
       "id": "prod-012",
       "task": "product_extraction",
-      "prompt": "Extract product SKU: PROD-11 price: $32.00 product: \"Widget 11\"",
-      "expect_keys": [
-        "sku",
-        "name",
-        "price_usd",
-        "category",
-        "in_stock"
-      ]
+      "prompt": "partial: sku PROD-12 name \"Cable\" price $3 category electrical in_stock true",
+      "gold": {
+        "sku": "PROD-12",
+        "name": "Cable",
+        "price_usd": 3,
+        "category": "electrical",
+        "in_stock": true
+      }
     },
     {
       "id": "prod-013",
       "task": "product_extraction",
-      "prompt": "Extract product SKU: PROD-12 price: $34.00 product: \"Widget 12\"",
-      "expect_keys": [
-        "sku",
-        "name",
-        "price_usd",
-        "category",
-        "in_stock"
-      ]
+      "prompt": "PROD-13 / Washer Set / price $1.25 / fasteners / in_stock: true",
+      "gold": {
+        "sku": "PROD-13",
+        "name": "Washer Set",
+        "price_usd": 1.25,
+        "category": "fasteners",
+        "in_stock": true
+      }
     },
     {
       "id": "prod-014",
       "task": "product_extraction",
-      "prompt": "Extract product SKU: PROD-13 price: $36.00 product: \"Widget 13\"",
-      "expect_keys": [
-        "sku",
-        "name",
-        "price_usd",
-        "category",
-        "in_stock"
-      ]
+      "prompt": "SKU:PROD-14 Product:\"Filter\" Price:$44 Category:parts Stock:no",
+      "gold": {
+        "sku": "PROD-14",
+        "name": "Filter",
+        "price_usd": 44,
+        "category": "parts",
+        "in_stock": false
+      }
     },
     {
       "id": "prod-015",
       "task": "product_extraction",
-      "prompt": "Extract product SKU: PROD-14 price: $38.00 product: \"Widget 14\"",
-      "expect_keys": [
-        "sku",
-        "name",
-        "price_usd",
-        "category",
-        "in_stock"
-      ]
+      "prompt": "PROD-15 name Seal Kit $89.00 category hydraulics in_stock true",
+      "gold": {
+        "sku": "PROD-15",
+        "name": "Seal Kit",
+        "price_usd": 89,
+        "category": "hydraulics",
+        "in_stock": true
+      }
     },
     {
-      "id": "lead-016",
+      "id": "lead-001",
       "task": "lead_research",
-      "prompt": "Research company: \"Corp 0\" domain: corp0.example",
-      "expect_keys": [
-        "company_name",
-        "domain",
-        "industry",
-        "employee_range",
-        "confidence",
-        "sources"
-      ]
+      "prompt": "company: \"Northwind Traders\" domain: northwind.example industry: Retail",
+      "gold": {
+        "company_name": "Northwind Traders",
+        "domain": "northwind.example",
+        "industry": "Retail",
+        "employee_range": "51-200",
+        "confidence": 0.87,
+        "sources": [
+          "mock_catalog"
+        ]
+      }
     },
     {
-      "id": "lead-017",
+      "id": "lead-002",
       "task": "lead_research",
-      "prompt": "Research company: \"Corp 1\" domain: corp1.example",
-      "expect_keys": [
-        "company_name",
-        "domain",
-        "industry",
-        "employee_range",
-        "confidence",
-        "sources"
-      ]
+      "prompt": "Research Contoso LLC — contoso.io — B2B SaaS, ~120 employees",
+      "gold": {
+        "company_name": "Contoso LLC",
+        "domain": "contoso.io",
+        "industry": "B2B SaaS",
+        "employee_range": "51-200",
+        "confidence": 0.82,
+        "sources": [
+          "mock_web"
+        ]
+      }
     },
     {
-      "id": "lead-018",
+      "id": "lead-003",
       "task": "lead_research",
-      "prompt": "Research company: \"Corp 2\" domain: corp2.example",
-      "expect_keys": [
-        "company_name",
-        "domain",
-        "industry",
-        "employee_range",
-        "confidence",
-        "sources"
-      ]
+      "prompt": "Messy notes:\nACME CORP\nwebsite acme.example\nvertical: manufacturing\nheadcount 300-500",
+      "gold": {
+        "company_name": "ACME CORP",
+        "domain": "acme.example",
+        "industry": "manufacturing",
+        "employee_range": "201-500",
+        "confidence": 0.75,
+        "sources": [
+          "mock_catalog"
+        ]
+      }
     },
     {
-      "id": "lead-019",
+      "id": "lead-004",
       "task": "lead_research",
-      "prompt": "Research company: \"Corp 3\" domain: corp3.example",
-      "expect_keys": [
-        "company_name",
-        "domain",
-        "industry",
-        "employee_range",
-        "confidence",
-        "sources"
-      ]
+      "prompt": "company_name: Fabrikam\ndomain fabrikam.test\nindustry: Logistics\nconfidence 0.9",
+      "gold": {
+        "company_name": "Fabrikam",
+        "domain": "fabrikam.test",
+        "industry": "Logistics",
+        "employee_range": "51-200",
+        "confidence": 0.9,
+        "sources": [
+          "mock_web"
+        ]
+      }
     },
     {
-      "id": "lead-020",
+      "id": "lead-005",
       "task": "lead_research",
-      "prompt": "Research company: \"Corp 4\" domain: corp4.example",
-      "expect_keys": [
-        "company_name",
-        "domain",
-        "industry",
-        "employee_range",
-        "confidence",
-        "sources"
-      ]
+      "prompt": "Tailspin Toys | tailspin.example | Retail toys | 25 employees",
+      "gold": {
+        "company_name": "Tailspin Toys",
+        "domain": "tailspin.example",
+        "industry": "Retail toys",
+        "employee_range": "11-50",
+        "confidence": 0.8,
+        "sources": [
+          "mock_catalog"
+        ]
+      }
     },
     {
-      "id": "lead-021",
+      "id": "lead-006",
       "task": "lead_research",
-      "prompt": "Research company: \"Corp 5\" domain: corp5.example",
-      "expect_keys": [
-        "company_name",
-        "domain",
-        "industry",
-        "employee_range",
-        "confidence",
-        "sources"
-      ]
+      "prompt": "Unknown industry co: Wide World Importers domain wide-world.example employees 800",
+      "gold": {
+        "company_name": "Wide World Importers",
+        "domain": "wide-world.example",
+        "industry": "Import",
+        "employee_range": "501-1000",
+        "confidence": 0.7,
+        "sources": [
+          "mock_web"
+        ]
+      }
     },
     {
-      "id": "lead-022",
+      "id": "lead-007",
       "task": "lead_research",
-      "prompt": "Research company: \"Corp 6\" domain: corp6.example",
-      "expect_keys": [
-        "company_name",
-        "domain",
-        "industry",
-        "employee_range",
-        "confidence",
-        "sources"
-      ]
+      "prompt": "company \"Lucerne Publishing\" domain lucerne.pub industry Media confidence 0.88",
+      "gold": {
+        "company_name": "Lucerne Publishing",
+        "domain": "lucerne.pub",
+        "industry": "Media",
+        "employee_range": "51-200",
+        "confidence": 0.88,
+        "sources": [
+          "mock_catalog"
+        ]
+      }
     },
     {
-      "id": "lead-023",
+      "id": "lead-008",
       "task": "lead_research",
-      "prompt": "Research company: \"Corp 7\" domain: corp7.example",
-      "expect_keys": [
-        "company_name",
-        "domain",
-        "industry",
-        "employee_range",
-        "confidence",
-        "sources"
-      ]
+      "prompt": "HR note: Adventure Works — adventureworks.example — cycling retail — 40 ppl",
+      "gold": {
+        "company_name": "Adventure Works",
+        "domain": "adventureworks.example",
+        "industry": "cycling retail",
+        "employee_range": "11-50",
+        "confidence": 0.85,
+        "sources": [
+          "mock_web"
+        ]
+      }
     },
     {
-      "id": "lead-024",
+      "id": "lead-009",
       "task": "lead_research",
-      "prompt": "Research company: \"Corp 8\" domain: corp8.example",
-      "expect_keys": [
-        "company_name",
-        "domain",
-        "industry",
-        "employee_range",
-        "confidence",
-        "sources"
-      ]
+      "prompt": "domain: humongous.example company Humongous Insurance industry Insurance",
+      "gold": {
+        "company_name": "Humongous Insurance",
+        "domain": "humongous.example",
+        "industry": "Insurance",
+        "employee_range": "1000+",
+        "confidence": 0.92,
+        "sources": [
+          "mock_catalog"
+        ]
+      }
     },
     {
-      "id": "lead-025",
+      "id": "lead-010",
       "task": "lead_research",
-      "prompt": "Research company: \"Corp 9\" domain: corp9.example",
-      "expect_keys": [
-        "company_name",
-        "domain",
-        "industry",
-        "employee_range",
-        "confidence",
-        "sources"
-      ]
+      "prompt": "Graphite University graphite.edu education sector 900 students staff 120",
+      "gold": {
+        "company_name": "Graphite University",
+        "domain": "graphite.edu",
+        "industry": "education",
+        "employee_range": "51-200",
+        "confidence": 0.78,
+        "sources": [
+          "mock_web"
+        ]
+      }
     },
     {
-      "id": "lead-026",
+      "id": "lead-011",
       "task": "lead_research",
-      "prompt": "Research company: \"Corp 10\" domain: corp10.example",
-      "expect_keys": [
-        "company_name",
-        "domain",
-        "industry",
-        "employee_range",
-        "confidence",
-        "sources"
-      ]
+      "prompt": "company_name Blue Yonder domain blueyonder.example industry Aviation",
+      "gold": {
+        "company_name": "Blue Yonder",
+        "domain": "blueyonder.example",
+        "industry": "Aviation",
+        "employee_range": "201-500",
+        "confidence": 0.83,
+        "sources": [
+          "mock_catalog"
+        ]
+      }
     },
     {
-      "id": "lead-027",
+      "id": "lead-012",
       "task": "lead_research",
-      "prompt": "Research company: \"Corp 11\" domain: corp11.example",
-      "expect_keys": [
-        "company_name",
-        "domain",
-        "industry",
-        "employee_range",
-        "confidence",
-        "sources"
-      ]
+      "prompt": "VanArsdel domain vanarsdel.example industry Legal confidence 0.77",
+      "gold": {
+        "company_name": "VanArsdel",
+        "domain": "vanarsdel.example",
+        "industry": "Legal",
+        "employee_range": "11-50",
+        "confidence": 0.77,
+        "sources": [
+          "mock_web"
+        ]
+      }
     },
     {
-      "id": "lead-028",
+      "id": "lead-013",
       "task": "lead_research",
-      "prompt": "Research company: \"Corp 12\" domain: corp12.example",
-      "expect_keys": [
-        "company_name",
-        "domain",
-        "industry",
-        "employee_range",
-        "confidence",
-        "sources"
-      ]
+      "prompt": "Trey Research trey.example R&D consulting 60 employees",
+      "gold": {
+        "company_name": "Trey Research",
+        "domain": "trey.example",
+        "industry": "R&D consulting",
+        "employee_range": "51-200",
+        "confidence": 0.81,
+        "sources": [
+          "mock_catalog"
+        ]
+      }
     },
     {
-      "id": "lead-029",
+      "id": "lead-014",
       "task": "lead_research",
-      "prompt": "Research company: \"Corp 13\" domain: corp13.example",
-      "expect_keys": [
-        "company_name",
-        "domain",
-        "industry",
-        "employee_range",
-        "confidence",
-        "sources"
-      ]
+      "prompt": "company: Fourth Coffee domain fourthcoffee.example industry Hospitality",
+      "gold": {
+        "company_name": "Fourth Coffee",
+        "domain": "fourthcoffee.example",
+        "industry": "Hospitality",
+        "employee_range": "11-50",
+        "confidence": 0.79,
+        "sources": [
+          "mock_web"
+        ]
+      }
     },
     {
-      "id": "lead-030",
+      "id": "lead-015",
       "task": "lead_research",
-      "prompt": "Research company: \"Corp 14\" domain: corp14.example",
-      "expect_keys": [
-        "company_name",
-        "domain",
-        "industry",
-        "employee_range",
-        "confidence",
-        "sources"
-      ]
+      "prompt": "Litware Inc litware.example software 220 employees confidence 0.86",
+      "gold": {
+        "company_name": "Litware Inc",
+        "domain": "litware.example",
+        "industry": "software",
+        "employee_range": "201-500",
+        "confidence": 0.86,
+        "sources": [
+          "mock_catalog"
+        ]
+      }
     },
     {
-      "id": "tool-031",
+      "id": "agent-search-01",
       "task": "agent_tools",
-      "prompt": "Search catalog for bolts",
-      "tool": "search_catalog"
+      "prompt": "Find catalog items for query: \"stainless bolts\"",
+      "expected_tool": "search_catalog",
+      "gold_args": {
+        "query": "stainless bolts"
+      }
     },
     {
-      "id": "tool-032",
+      "id": "agent-search-02",
       "task": "agent_tools",
-      "prompt": "Draft email to lead@example.com about demo",
-      "tool": "create_draft_email"
+      "prompt": "Search catalog for SKU PROD-7 availability",
+      "expected_tool": "search_catalog",
+      "gold_args": {
+        "query": "widget"
+      }
     },
     {
-      "id": "tool-033",
+      "id": "agent-search-03",
       "task": "agent_tools",
-      "prompt": "Search catalog for bolts",
-      "tool": "search_catalog"
+      "prompt": "Lookup product stock for query: \"rubber hose\"",
+      "expected_tool": "search_catalog",
+      "gold_args": {
+        "query": "rubber hose"
+      }
     },
     {
-      "id": "tool-034",
+      "id": "agent-search-04",
       "task": "agent_tools",
-      "prompt": "Draft email to lead@example.com about demo",
-      "tool": "create_draft_email"
+      "prompt": "I need to find widgets in the catalog — query: \"widget\"",
+      "expected_tool": "search_catalog",
+      "gold_args": {
+        "query": "widget"
+      }
     },
     {
-      "id": "tool-035",
+      "id": "agent-search-05",
       "task": "agent_tools",
-      "prompt": "Search catalog for bolts",
-      "tool": "search_catalog"
+      "prompt": "Search the catalog for fasteners limit 10",
+      "expected_tool": "search_catalog",
+      "gold_args": {
+        "query": "widget"
+      }
     },
     {
-      "id": "tool-036",
+      "id": "agent-search-06",
       "task": "agent_tools",
-      "prompt": "Draft email to lead@example.com about demo",
-      "tool": "create_draft_email"
+      "prompt": "Catalog search: query \"enamel pin\"",
+      "expected_tool": "search_catalog",
+      "gold_args": {
+        "query": "enamel pin"
+      }
     },
     {
-      "id": "tool-037",
+      "id": "agent-email-01",
       "task": "agent_tools",
-      "prompt": "Search catalog for bolts",
-      "tool": "search_catalog"
+      "prompt": "Draft an email to lead@example.com subject \"Follow up\" body mention pricing",
+      "expected_tool": "create_draft_email",
+      "gold_args": {
+        "to": "lead@example.com"
+      }
     },
     {
-      "id": "tool-038",
+      "id": "agent-email-02",
       "task": "agent_tools",
-      "prompt": "Draft email to lead@example.com about demo",
-      "tool": "create_draft_email"
+      "prompt": "Write a follow-up email to buyer@acme.example about the proposal",
+      "expected_tool": "create_draft_email",
+      "gold_args": {
+        "to": "buyer@acme.example"
+      }
     },
     {
-      "id": "tool-039",
+      "id": "agent-email-03",
       "task": "agent_tools",
-      "prompt": "Search catalog for bolts",
-      "tool": "search_catalog"
+      "prompt": "Create draft email to recipient: sales@northwind.example subject Pilot plan body short intro",
+      "expected_tool": "create_draft_email",
+      "gold_args": {
+        "to": "sales@northwind.example"
+      }
     },
     {
-      "id": "tool-040",
+      "id": "agent-email-04",
       "task": "agent_tools",
-      "prompt": "Draft email to lead@example.com about demo",
-      "tool": "create_draft_email"
+      "prompt": "Email outreach to partner@contoso.io subject Partnership body schedule a call",
+      "expected_tool": "create_draft_email",
+      "gold_args": {
+        "to": "partner@contoso.io"
+      }
     },
     {
-      "id": "tool-041",
+      "id": "agent-email-05",
       "task": "agent_tools",
-      "prompt": "Search catalog for bolts",
-      "tool": "search_catalog"
+      "prompt": "Reply draft to customer@fabrikam.test subject Re: shipment body apologize for delay",
+      "expected_tool": "create_draft_email",
+      "gold_args": {
+        "to": "customer@fabrikam.test"
+      }
     },
     {
-      "id": "tool-042",
+      "id": "agent-email-06",
       "task": "agent_tools",
-      "prompt": "Draft email to lead@example.com about demo",
-      "tool": "create_draft_email"
+      "prompt": "Draft outreach email to hello@tailspin.example subject Demo invite body offer Tuesday slot",
+      "expected_tool": "create_draft_email",
+      "gold_args": {
+        "to": "hello@tailspin.example"
+      }
     }
   ]
 }

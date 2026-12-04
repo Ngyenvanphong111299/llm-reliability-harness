@@ -4,6 +4,7 @@ import type {
   ChatCompletionResponse,
   ProviderError,
 } from "./types.js";
+import { FaultSession } from "./faultSession.js";
 
 export type FaultType =
   | "timeout"
@@ -33,8 +34,10 @@ export interface FaultRates {
 export interface FaultInjectorOptions {
   rates: FaultRates;
   seed?: number;
+  session?: FaultSession;
   slowResponseMs?: number;
-  timeoutMs?: number;
+  /** How long the injected timeout fault blocks (must exceed pipeline deadline). */
+  timeoutHangMs?: number;
 }
 
 /** Mulberry32 PRNG */
@@ -48,19 +51,29 @@ export function createRng(seed: number): () => number {
   };
 }
 
-function pickFault(rng: () => number, rates: FaultRates): FaultType | null {
-  const entries = Object.entries(rates).filter(
-    ([, v]) => (v ?? 0) > 0,
-  ) as [FaultType, number][];
-  for (const [fault, rate] of entries) {
-    if (rng() < rate) return fault;
+function schemaDriftPayload(request: ChatCompletionRequest): string {
+  const task = request.metadata?.task_type;
+  if (task === "lead_research") {
+    return JSON.stringify({
+      company: "WRONG_KEY",
+      website: "drift.example",
+      headcount: "100",
+    });
   }
-  return null;
+  if (task === "agent_tools") {
+    return JSON.stringify({ tool: "wrong_shape", params: [] });
+  }
+  return JSON.stringify({
+    sku_id: "DRIFT",
+    title: "wrong keys",
+    price: "not-a-number",
+  });
 }
 
 function withFaultResponse(
   base: ChatCompletionResponse,
   fault: FaultType,
+  request: ChatCompletionRequest,
 ): ChatCompletionResponse {
   const choice = base.choices[0];
   if (!choice) return base;
@@ -100,10 +113,7 @@ function withFaultResponse(
             ...choice,
             message: {
               ...choice.message,
-              content: JSON.stringify({
-                sku_id: "DRIFT",
-                title: "wrong keys",
-              }),
+              content: schemaDriftPayload(request),
             },
           },
         ],
@@ -172,40 +182,58 @@ function withFaultResponse(
   }
 }
 
+function sleepMs(ms: number, signal?: AbortSignal): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const t = setTimeout(resolve, ms);
+    signal?.addEventListener(
+      "abort",
+      () => {
+        clearTimeout(t);
+        reject(signal.reason ?? new DOMException("Aborted", "AbortError"));
+      },
+      { once: true },
+    );
+  });
+}
+
 export class FaultInjectingProvider implements ChatCompletionProvider {
   readonly name: string;
-  private rng: () => number;
-  private attempt = 0;
+  private session: FaultSession;
 
   constructor(
     private inner: ChatCompletionProvider,
     private options: FaultInjectorOptions,
   ) {
     this.name = `fault:${inner.name}`;
-    this.rng = createRng(options.seed ?? 42);
+    this.session =
+      options.session ??
+      new FaultSession(options.seed ?? 42, options.rates);
+  }
+
+  getSession(): FaultSession {
+    return this.session;
   }
 
   async complete(
     request: ChatCompletionRequest,
     signal?: AbortSignal,
   ): Promise<ChatCompletionResponse> {
-    this.attempt += 1;
-    const fault = pickFault(this.rng, this.options.rates);
+    const fault = this.session.nextFault();
 
     if (fault === "timeout") {
-      const ms = this.options.timeoutMs ?? 60_000;
-      await new Promise((_, reject) => {
-        const t = setTimeout(() => {
-          const err = new Error(`Injected timeout after ${ms}ms`) as ProviderError;
-          err.code = "TIMEOUT";
-          err.retryable = true;
-          reject(err);
-        }, 5);
-        signal?.addEventListener("abort", () => {
-          clearTimeout(t);
-          reject(signal.reason ?? new DOMException("Aborted", "AbortError"));
-        });
-      });
+      const hang = this.options.timeoutHangMs ?? 60_000;
+      try {
+        await sleepMs(hang, signal);
+      } catch (err) {
+        const pe = (err instanceof Error ? err : new Error(String(err))) as ProviderError;
+        if (!pe.code) pe.code = "TIMEOUT";
+        pe.retryable = true;
+        throw pe;
+      }
+      const err = new Error(`Injected timeout hang ${hang}ms`) as ProviderError;
+      err.code = "TIMEOUT";
+      err.retryable = true;
+      throw err;
     }
 
     if (fault === "rate_limit_429") {
@@ -224,7 +252,7 @@ export class FaultInjectingProvider implements ChatCompletionProvider {
 
     if (fault === "slow_response") {
       const delay = this.options.slowResponseMs ?? 200;
-      await new Promise((r) => setTimeout(r, delay));
+      await sleepMs(delay, signal);
     }
 
     const response = await this.inner.complete(request, signal);
@@ -239,14 +267,10 @@ export class FaultInjectingProvider implements ChatCompletionProvider {
       fault === "hallucinated_tool" ||
       fault === "empty_response"
     ) {
-      return withFaultResponse(response, fault);
+      return withFaultResponse(response, fault, request);
     }
 
     return response;
-  }
-
-  getAttemptCount(): number {
-    return this.attempt;
   }
 }
 

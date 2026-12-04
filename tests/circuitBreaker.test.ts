@@ -1,25 +1,33 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi, afterEach } from "vitest";
 import { CircuitBreakerProvider } from "../src/reliability/circuitBreaker.js";
+import { wrapWithFaults } from "../src/providers/faultInjector.js";
 import { mockProvider } from "../src/providers/mockProvider.js";
-
 describe("circuitBreaker", () => {
-  it("opens and uses fallback", async () => {
-    let fail = true;
-    const flaky = {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("opens after threshold and uses fault-wrapped fallback (tracks fallback calls)", async () => {
+    const faultedFallback = wrapWithFaults(mockProvider, {
+      rates: { broken_json: 1 },
+      seed: 99,
+    });
+    let fallbackHits = 0;
+
+    const flakyPrimary = {
       name: "flaky",
       async complete() {
-        if (fail) throw new Error("boom");
-        return mockProvider.complete({
-          model: "mock",
-          messages: [{ role: "user", content: "hi" }],
-        });
+        throw new Error("boom");
       },
     };
 
-    const cb = new CircuitBreakerProvider(flaky, {
+    const cb = new CircuitBreakerProvider(flakyPrimary, {
       failureThreshold: 2,
-      cooldownMs: 0,
-      fallback: mockProvider,
+      cooldownMs: 5_000,
+      fallback: faultedFallback,
+      onFallback: () => {
+        fallbackHits += 1;
+      },
     });
 
     await expect(
@@ -28,13 +36,61 @@ describe("circuitBreaker", () => {
     await expect(
       cb.complete({ model: "mock", messages: [{ role: "user", content: "b" }] }),
     ).rejects.toThrow("boom");
+    expect(cb.getState()).toBe("open");
 
-    fail = false;
     const res = await cb.complete({
       model: "mock",
-      messages: [{ role: "user", content: "c" }],
+      messages: [{ role: "user", content: "any" }],
+      metadata: { task_type: "product_extraction" },
     });
-    expect(res.choices[0]?.message.content).toBeTruthy();
-    expect(["open", "half_open", "closed"]).toContain(cb.getState());
+    expect(fallbackHits).toBeGreaterThan(0);
+    expect(cb.getFallbackCallCount()).toBeGreaterThan(0);
+    expect(res.choices[0]?.message.content).toContain("broken");
+  });
+
+  it("respects non-zero cooldown before half-open retry of primary", async () => {
+    vi.useFakeTimers();
+    const flaky = {
+      name: "flaky",
+      calls: 0,
+      async complete() {
+        this.calls += 1;
+        if (this.calls <= 2) throw new Error("fail");
+        return mockProvider.complete({
+          model: "mock",
+          messages: [{ role: "user", content: "ok" }],
+        });
+      },
+    };
+
+    const cb = new CircuitBreakerProvider(flaky, {
+      failureThreshold: 2,
+      cooldownMs: 10_000,
+      fallback: mockProvider,
+    });
+
+    await expect(
+      cb.complete({ model: "mock", messages: [{ role: "user", content: "1" }] }),
+    ).rejects.toThrow();
+    await expect(
+      cb.complete({ model: "mock", messages: [{ role: "user", content: "2" }] }),
+    ).rejects.toThrow();
+    expect(cb.getState()).toBe("open");
+
+    vi.advanceTimersByTime(5_000);
+    const viaFallback = await cb.complete({
+      model: "mock",
+      messages: [{ role: "user", content: "3" }],
+    });
+    expect(viaFallback.choices[0]?.message.content).toBeTruthy();
+    expect(cb.getFallbackCallCount()).toBe(1);
+
+    vi.advanceTimersByTime(6_000);
+    const viaPrimary = await cb.complete({
+      model: "mock",
+      messages: [{ role: "user", content: "4" }],
+    });
+    expect(viaPrimary.choices[0]?.message.content).toBeTruthy();
+    expect(cb.getState()).toBe("closed");
   });
 });

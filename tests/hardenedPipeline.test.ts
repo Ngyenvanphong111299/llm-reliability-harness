@@ -25,7 +25,7 @@ describe("hardened pipeline integration", () => {
     const r = await runAgentToolsHardened(
       "Search catalog for washers",
       [searchCatalogTool],
-      { provider: faulty, maxRetries: 8, timeoutMs: 10_000 },
+      { provider: faulty, maxRetries: 8, attemptTimeoutMs: 10_000 },
     );
     expect(r.success).toBe(true);
     expect(r.data?.[0]?.name).toBe("search_catalog");

@@ -45,92 +45,184 @@ flowchart TB
   FI --> MP
   FI --> MM
   CB --> FI
-  CB --> MM
   HP --> JL
   JL --> TS
 ```
 
 ## Debugging playbook: “works in test, fails randomly in prod”
 
-1. **Reproduce with fault injection** — Wrap the provider in `faultInjector` with seeded rates matching production pain (start with JSON and 429/5xx). Run `pnpm eval:mock` until naive pass rate drops.
-2. **Collect structured traces** — Enable `JsonlLogger` on the hardened pipeline. Each attempt logs `request_id`, `prompt_version`, `model`, `latency_ms`, token counts, `error_class`, and `retry_count`.
-3. **Classify failures** — Run `pnpm trace:summary path/to/trace.jsonl` for an error taxonomy table (`invalid_json`, `schema_validation`, `tool_error`, `rate_limit`, etc.).
-4. **Validate before side effects** — Parse JSON and run Zod schemas; validate tool names and arguments against declared tool schemas. Never execute tools on bad payloads.
-5. **Repair, don’t re-roll** — Append a user turn with the validation error and re-prompt (bounded attempts). Generic “try again” prompts waste tokens.
-6. **Retry only retryable errors** — Exponential backoff with jitter for 429, 5xx, and timeouts; cap total latency with `AbortController`.
-7. **Make retries safe** — Idempotency keys for mutating steps; circuit breaker + fallback model when the primary provider stays unhealthy.
-8. **Measure uplift** — Compare naive vs hardened on the same cases and fault profile; track success rate, recovery count, and p50/p95 latency and tokens.
+1. **Reproduce with fault injection** — Wrap the provider in `faultInjector` with seeded rates matching production pain. Run `pnpm eval:mock` until naive pass rate drops.
+2. **Pair baselines** — Use per-case seeds so naive and hardened see the **same fault sequence** on their first attempt.
+3. **Collect structured traces** — Each attempt logs `request_id`, `prompt_version`, `model`, `latency_ms`, token counts, `error_class`, and `retry_count`.
+4. **Classify failures** — `pnpm trace:summary path/to/trace.jsonl` prints an error taxonomy table.
+5. **Validate before side effects** — Zod on JSON; tool names and arguments against schemas; semantic tool-intent check with one re-prompt.
+6. **Repair with budget** — Re-prompt with validation errors; do not retry non-retryable 4xx (except 429); real timeouts via `AbortController`.
+7. **Avoid false wins** — Circuit-breaker fallback goes through the same fault injector; recoveries after `circuit_fallback` are excluded from “recovered” counts.
+8. **Measure uplift** — Compare naive vs hardened on success rate, faults caught/recovered, p50/p95 latency and tokens, and per-task breakdown.
 
 ## Quick start
 
 ```bash
 pnpm install
-cp .env.example .env   # optional: MINIMAX_* for live provider only
+cp .env.example .env   # optional: MINIMAX_* for live runs only
 pnpm lint && pnpm typecheck && pnpm test
 pnpm eval:mock
-pnpm trace:summary evals/results/traces/<latest-trace>.jsonl
+pnpm trace:summary evals/results/traces/<latest>.jsonl
 ```
 
 ### Live MiniMax eval (API key required)
 
-The API key must come **only** from the environment — never commit secrets.
-
 ```bash
 export MINIMAX_API_KEY="your-key"
-export MINIMAX_BASE_URL="https://api.minimax.io/v1"   # or your OpenAI-compatible endpoint
-export MINIMAX_MODEL="MiniMax-M2.5-highspeed"             # example; set per your account
+export MINIMAX_BASE_URL="https://api.minimax.io/v1"
+export MINIMAX_MODEL="MiniMax-M3.1-Flash"
 pnpm eval:minimax
 ```
 
-Optional flags: `pnpm exec tsx evals/runEval.ts --provider minimax --repeats 3 --seed 42`
+Optional: `pnpm exec tsx evals/runEval.ts --provider minimax --repeats 3 --seed 42`
 
 ## Scripts
 
 | Script | Description |
 |--------|-------------|
-| `pnpm build` | Compile TypeScript to `dist/` |
-| `pnpm lint` | ESLint |
-| `pnpm typecheck` | `tsc --noEmit` |
-| `pnpm test` | Vitest (fault types + recovery paths) |
-| `pnpm eval:mock` | Offline eval: mock provider + fault injection (default 3 repeats × 42 cases) |
-| `pnpm eval:minimax` | Live eval when `MINIMAX_API_KEY`, `MINIMAX_BASE_URL`, and `MINIMAX_MODEL` are set |
-| `pnpm trace:summary [file.jsonl]` | Summarize traces into an error taxonomy table |
+| `pnpm eval:mock` | Offline eval: 42 cases × 3 repeats, seeded faults, mock provider |
+| `pnpm eval:minimax` | Live eval (30s per-attempt timeout default) |
+| `pnpm trace:summary [file.jsonl]` | Error taxonomy from JSONL traces |
+| `pnpm test` | Vitest (faults, recovery, circuit breaker, paired seeds, JSON fences, timeouts) |
 
-## Eval tasks and gold set
+---
 
-- **Product data extraction** → JSON (`sku`, `name`, `price_usd`, …)
-- **Lead research summary** → structured company record
-- **Agent tool step** → `search_catalog`, `create_draft_email`
+## Results
 
-`evals/cases.json` contains **42** gold scenarios. `evals/runEval.ts` runs **naive** (single shot, no repair loop) vs **hardened** under the same fault profile, writing `evals/results/eval-<provider>-<timestamp>.json` and `.md`.
+### Methodology (shared)
 
-## Mock eval results (offline, seed 42, 3 repeats)
+| Parameter | Mock (`pnpm eval:mock`) | Live MiniMax v1 (archived) | Live MiniMax v2 |
+|-----------|-------------------------|----------------------------|-----------------|
+| Model | `mock` (deterministic) | `MiniMax-M3.1-Flash` | _**PLACEHOLDER — your rerun**_ |
+| Base URL | n/a | `https://api.minimax.io/v1` | _placeholder_ |
+| Cases × repeats | 42 × 3 = **126 runs/mode** | 42 × 3 = **126 runs/mode** | _placeholder_ |
+| Global seed | **42** | **42** | _placeholder_ |
+| Per-case fault seed | `deriveCaseSeed(42, caseId, repeat)` | same runner; live uses lighter injection profile | _placeholder_ |
+| Scoring | Mock: match mock baseline output; live: `evals/goldCases.ts` field values | Prompt-derived gold keys/values + schema | _placeholder_ |
+| Hardened attempt timeout | 4s (mock) | 10s (v1; caused many timeouts) | **30s default** in current code |
 
-Measured on Node 20 with `pnpm eval:mock` (126 runs per mode: 42 cases × 3 repeats). Committed snapshot: `evals/results/eval-mock-2026-12-04T03-30-29-779Z.md`.
+**Mock fault rates** (independent probabilities per provider call):
 
-| Mode | Success rate | Avg attempts | Latency p50 | Latency p95 | Tokens p50 | Tokens p95 |
-|------|--------------|--------------|-------------|-------------|------------|------------|
-| Naive | 65.9% | 1.00 | 0 ms | 50 ms | 167 | 236 |
-| Hardened | 97.6% | 1.65 | 0 ms | 50 ms | 234 | 709 |
+| Fault | Rate |
+|-------|------|
+| `timeout` | 0.03 |
+| `broken_json` | 0.12 |
+| `partial_json` | 0.08 |
+| `schema_drift` | 0.10 |
+| `malformed_tool_call` | 0.06 |
+| `hallucinated_tool` | 0.05 |
+| `rate_limit_429` | 0.05 |
+| `server_5xx` | 0.04 |
+| `empty_response` | 0.06 |
+| `slow_response` | 0.10 |
 
-**Hardened fault handling (same run):** 85 faults caught in traces, 40 runs recovered after ≥1 fault event, 3 unrecovered failures.
+**Live v1 fault rates** (minimax profile in runner at that revision):
 
-## MiniMax eval results (placeholder)
+| Fault | Rate |
+|-------|------|
+| `slow_response` | 0.05 |
+| `rate_limit_429` | 0.02 |
+| `server_5xx` | 0.02 |
+| `broken_json` | 0.05 |
 
-> Fill this section after a live run with your own key. Do not commit `.env`.
+### Baseline vs hardened (aggregate)
 
-| Mode | Success rate | Avg attempts | Latency p50 | Latency p95 |
-|------|--------------|--------------|-------------|-------------|
-| Naive | _pending_ | _pending_ | _pending_ | _pending_ |
-| Hardened | _pending_ | _pending_ | _pending_ | _pending_ |
+#### Mock offline (current code, snapshot `eval-mock-2026-12-04T04-29-15-875Z`)
+
+| Mode | Success rate | Avg attempts | Faults caught | Recovered* | Unrecovered | Latency p50 | Latency p95 | Tokens p50 | Tokens p95 | Total tokens |
+|------|--------------|--------------|---------------|------------|-------------|-------------|-------------|------------|------------|--------------|
+| Naive | **68.3%** | 1.00 | — | — | — | 0 ms | 6001 ms | 164 | 268 | 19,142 |
+| Hardened | **71.4%** | 1.63 | 82 | 36 | 36 | 0 ms | 4005 ms | 211 | 703 | 36,974 |
+
+\*Recovered = hardened run succeeded after ≥1 trace fault event, **excluding** successes that relied on `circuit_fallback`.
+
+#### Live MiniMax v1 (2026-12-04T04:15:38Z, owner run, pre-review code)
+
+| Mode | Success rate | Avg attempts | Faults caught | Recovered* | Unrecovered | Latency p50 | Latency p95 | Tokens p50 | Tokens p95 | Total tokens |
+|------|--------------|--------------|---------------|------------|-------------|-------------|-------------|------------|------------|--------------|
+| Naive | **15.9%** | 1.00 | — | — | — | 3151 ms | 20130 ms | 568 | 1475 | 77,726 |
+| Hardened | **77.0%** | 2.45 | 197 | 73 | 29 | **6211 ms** | **50001 ms** | 883 | 2786 | **147,262** |
+
+#### Live MiniMax v2 — **PLACEHOLDER (awaiting owner rerun on fixed branch)**
+
+| Mode | Success rate | Avg attempts | Faults caught | Recovered | Unrecovered | Latency p50 | Latency p95 | Tokens p50 | Tokens p95 | Total tokens |
+|------|--------------|--------------|-----------|-----------|-------------|-------------|-------------|------------|------------|--------------|
+| Naive | _pending_ | _pending_ | — | — | — | _pending_ | _pending_ | _pending_ | _pending_ | _pending_ |
+| Hardened | _pending_ | _pending_ | _pending_ | _pending_ | _pending_ | _pending_ | _pending_ | _pending_ | _pending_ | _pending_ |
+
+### Per-task breakdown
+
+**Mock (current snapshot)**
+
+| Task | Naive success | Hardened success |
+|------|---------------|------------------|
+| product_extraction | 62.2% (28/45) | 71.1% (32/45) |
+| lead_research | 62.2% (28/45) | 60.0% (27/45) |
+| agent_tools | 83.3% (30/36) | 86.1% (31/36) |
+
+**Live v1 (owner run, legacy case set)**
+
+| Task | Naive success | Hardened success |
+|------|---------------|------------------|
+| product_extraction | 0% (0/45) | 97.8% (44/45) |
+| lead_research | 8.9% (4/45) | 71.1% (32/45) |
+| agent_tools | 44.4% (16/36) | 58.3% (21/36) |
+
+### Version history
+
+1. **v1 live (2026-12-04)** — MiniMax-M3.1-Flash @ `https://api.minimax.io/v1`, 126 runs/mode. Naive **15.9%** vs hardened **77.0%**. Hardened latency p50/p95 **6211 / 50001 ms**; **147,262** total completion tokens across hardened runs. Uplift looked real but review found eval-integrity gaps.
+2. **Review findings (fixed on this branch)** — Circuit breaker fallback bypassed fault injection; naive/hardened did not share per-case fault seeds; timeout fault did not honor `AbortController`; non-retryable errors were retried; MiniMax requests forwarded `metadata`; tool scoring ignored wrong-but-valid tool choices and argument semantics; 10s live timeout starved `lead_research`; gold checks were often key-only.
+3. **v2 live** — _**PLACEHOLDER:** owner to rerun `pnpm eval:minimax` on this branch and supply numbers for the table above._
+
+### Failure analysis (live v1)
+
+| Root cause | Symptom in v1 | Mitigation in current code |
+|------------|---------------|----------------------------|
+| Markdown JSON fences / invalid JSON | Naive parse errors (`Unexpected token '`'`) | `parseModelJson` strips fences and extracts first `{...}` object |
+| 10s attempt timeout | Hardened p95 latency pinned at ~50s (multiple attempts); lead tasks failed | Default **30s** `attemptTimeoutMs` for minimax; configurable per call |
+| Wrong-but-valid tool | `create_draft_email` cases called `search_catalog` | Rich tool descriptions + `inferToolIntent` + one semantic re-prompt; score tool args |
+| Circuit breaker clean fallback | Inflated hardened success under correlated faults | Fallback uses same fault-wrapped provider; `circuit_fallback` excluded from “recovered” |
+| Unpaired fault RNG | Naive/hardened not comparable | `deriveCaseSeed` + fresh `FaultSession` per case/repeat for both modes |
+| Loose gold checks | Key presence passed incorrect field values | `evals/goldCases.ts` field-level gold; live scored against prompt-derived expectations |
+
+### Known limitations
+
+- **Mock provider ≠ production LLM behavior** — Offline eval measures the reliability *machinery* under synthetic faults; mock scoring compares against deterministic mock baselines.
+- **Live variability** — API latency, rate limits, and model updates are not fully simulated offline.
+- **Semantic tool check** — Heuristic intent patterns can miss edge phrasing; one re-prompt only.
+- **Circuit breaker** — Shared fault-wrapped fallback reduces false positives but does not model a separate standby region/model.
+- **Gold maintenance** — Live gold in `evals/goldCases.ts` must stay aligned with prompt wording as tasks evolve.
+
+### How to reproduce
+
+```bash
+pnpm install --frozen-lockfile
+pnpm lint && pnpm typecheck && pnpm test
+
+# Offline (committed snapshot generated by):
+pnpm eval:mock
+# writes evals/results/eval-mock-<timestamp>.{json,md}
+
+# Live (secrets only via env):
+export MINIMAX_API_KEY="..."
+export MINIMAX_BASE_URL="https://api.minimax.io/v1"
+export MINIMAX_MODEL="MiniMax-M3.1-Flash"
+pnpm eval:minimax
+
+# Trace taxonomy:
+pnpm trace:summary evals/results/traces/<trace>.jsonl
+```
+
+---
 
 ## Environment
 
-See `.env.example` (empty values only):
-
-- `MINIMAX_API_KEY`
-- `MINIMAX_BASE_URL`
-- `MINIMAX_MODEL`
+`.env.example` (empty values only): `MINIMAX_API_KEY`, `MINIMAX_BASE_URL`, `MINIMAX_MODEL`.
 
 ## License
 

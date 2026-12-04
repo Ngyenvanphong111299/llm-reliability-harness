@@ -143,15 +143,32 @@ describe("fault injector", () => {
     expect(Date.now() - start).toBeGreaterThanOrEqual(25);
   });
 
-  it("injects timeout fault", async () => {
+  it("injects timeout fault when abort signal fires before hang completes", async () => {
     const faulty = wrapWithFaults(mockProvider, {
       rates: { timeout: 1 },
       seed: 10,
-      timeoutMs: 50,
+      timeoutHangMs: 500,
     });
+    const ac = new AbortController();
+    setTimeout(() => ac.abort(new Error("Pipeline timeout")), 40);
     await expect(
-      faulty.complete(buildProductExtractionRequest(prompt, "mock")),
-    ).rejects.toMatchObject({ code: "TIMEOUT" });
+      faulty.complete(buildProductExtractionRequest(prompt, "mock"), ac.signal),
+    ).rejects.toBeTruthy();
+  });
+
+  it("schema_drift is task-aware for lead_research", async () => {
+    const faulty = wrapWithFaults(mockProvider, {
+      rates: { schema_drift: 1 },
+      seed: 11,
+    });
+    const res = await faulty.complete({
+      model: "mock",
+      metadata: { task_type: "lead_research" },
+      messages: [{ role: "user", content: "company X" }],
+    });
+    const body = JSON.parse(res.choices[0]!.message.content!);
+    expect(body).toHaveProperty("company");
+    expect(body).not.toHaveProperty("company_name");
   });
 
   it("recovers from partial_json with hardened pipeline", async () => {

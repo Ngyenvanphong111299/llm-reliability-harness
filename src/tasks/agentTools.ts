@@ -9,17 +9,23 @@ import {
   type PipelineResult,
 } from "../reliability/hardenedPipeline.js";
 import { z } from "zod";
+import {
+  AGENT_TOOLS_SYSTEM_PROMPT,
+  inferToolIntent,
+  validateToolSemantics,
+} from "./toolSemantics.js";
 
 export const searchCatalogTool: ToolDefinition = {
   type: "function",
   function: {
     name: "search_catalog",
-    description: "Search product catalog",
+    description:
+      "Search the product catalog by keyword or SKU. Use for finding items, stock, or availability — not for writing email.",
     parameters: {
       type: "object",
       properties: {
-        query: { type: "string", description: "Search query" },
-        limit: { type: "integer", description: "Max results" },
+        query: { type: "string", description: "Search query or SKU fragment" },
+        limit: { type: "integer", description: "Max results (default 5)" },
       },
       required: ["query"],
     },
@@ -30,13 +36,14 @@ export const createDraftEmailTool: ToolDefinition = {
   type: "function",
   function: {
     name: "create_draft_email",
-    description: "Create a draft email",
+    description:
+      "Create a draft sales email in the CRM. Use for outreach, follow-ups, and replies — not for catalog search.",
     parameters: {
       type: "object",
       properties: {
-        to: { type: "string" },
-        subject: { type: "string" },
-        body: { type: "string" },
+        to: { type: "string", description: "Recipient email address" },
+        subject: { type: "string", description: "Email subject line" },
+        body: { type: "string", description: "Plain-text email body" },
       },
       required: ["to", "subject", "body"],
     },
@@ -61,10 +68,7 @@ export function buildAgentToolsRequest(
     model,
     metadata: { task_type: "agent_tools" },
     messages: [
-      {
-        role: "system",
-        content: "Choose the correct tool and provide valid arguments.",
-      },
+      { role: "system", content: AGENT_TOOLS_SYSTEM_PROMPT },
       { role: "user", content: userMessage },
     ],
     tools,
@@ -77,6 +81,7 @@ export async function runAgentToolsHardened(
   tools: ToolDefinition[],
   options: Omit<PipelineOptions<AgentToolResult>, "schema">,
 ): Promise<PipelineResult<AgentToolResult>> {
+  const intent = inferToolIntent(userMessage, tools);
   const request = buildAgentToolsRequest(
     userMessage,
     tools,
@@ -85,6 +90,7 @@ export async function runAgentToolsHardened(
   return runHardenedPipeline(request, {
     ...options,
     schema: toolCallResultSchema,
+    toolSemanticCheck: (calls) => validateToolSemantics(calls, intent),
   });
 }
 

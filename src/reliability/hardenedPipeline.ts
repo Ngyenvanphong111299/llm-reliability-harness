@@ -10,12 +10,25 @@ import { validateToolCalls } from "./toolValidation.js";
 import type { JsonlLogger } from "../tracing/jsonlLogger.js";
 import { classifyError } from "../tracing/errorClass.js";
 import type { IdempotencyStore } from "./idempotency.js";
+import { isRetryableProviderError } from "./retryPolicy.js";
+import { parseModelJson } from "./jsonExtract.js";
+
+export interface ToolSemanticChecker {
+  (calls: Array<{ name: string; args: unknown }>): {
+    ok: boolean;
+    error?: string;
+  };
+}
 
 export interface PipelineOptions<T> {
   provider: ChatCompletionProvider;
   schema: z.ZodType<T>;
   maxRetries?: number;
+  /** Per provider call timeout (ms). */
+  attemptTimeoutMs?: number;
+  /** @deprecated use attemptTimeoutMs */
   timeoutMs?: number;
+  /** If set, switch to this model name on repair attempts (attempt > 0). */
   repairModel?: string;
   logger?: JsonlLogger;
   runId?: string;
@@ -23,6 +36,7 @@ export interface PipelineOptions<T> {
   promptVersion?: string;
   idempotencyKey?: string;
   idempotencyStore?: IdempotencyStore;
+  toolSemanticCheck?: ToolSemanticChecker;
 }
 
 export interface PipelineResult<T> {
@@ -33,6 +47,7 @@ export interface PipelineResult<T> {
   errors: string[];
   totalLatencyMs: number;
   totalTokens: number;
+  repairAttempts: number;
 }
 
 function sleep(ms: number, signal?: AbortSignal): Promise<void> {
@@ -49,21 +64,10 @@ function sleep(ms: number, signal?: AbortSignal): Promise<void> {
   });
 }
 
-function backoffMs(attempt: number, base = 100, cap = 5_000): number {
+export function backoffMs(attempt: number, base = 100, cap = 5_000): number {
   const exp = Math.min(cap, base * 2 ** attempt);
   const jitter = Math.floor(Math.random() * exp * 0.25);
   return exp + jitter;
-}
-
-function isRetryable(err: unknown): boolean {
-  if (!err || typeof err !== "object") return false;
-  const pe = err as ProviderError;
-  if (pe.retryable) return true;
-  if (pe.status === 429 || (pe.status !== undefined && pe.status >= 500)) {
-    return true;
-  }
-  if (pe.code === "TIMEOUT") return true;
-  return false;
 }
 
 function extractContent(response: ChatCompletionResponse): string {
@@ -78,14 +82,25 @@ function usageTotals(response: ChatCompletionResponse | null): number {
   return response?.usage?.total_tokens ?? 0;
 }
 
-async function withTimeout<T>(
+async function withAttemptTimeout<T>(
   fn: (signal: AbortSignal) => Promise<T>,
   timeoutMs: number,
 ): Promise<T> {
   const ac = new AbortController();
-  const timer = setTimeout(() => ac.abort(new Error("Pipeline timeout")), timeoutMs);
+  const timer = setTimeout(
+    () => ac.abort(new Error("Pipeline timeout")),
+    timeoutMs,
+  );
   try {
     return await fn(ac.signal);
+  } catch (err) {
+    if (ac.signal.aborted) {
+      const pe = (err instanceof Error ? err : new Error(String(err))) as ProviderError;
+      pe.code = pe.code ?? "TIMEOUT";
+      pe.retryable = true;
+      throw pe;
+    }
+    throw err;
   } finally {
     clearTimeout(timer);
   }
@@ -130,12 +145,15 @@ export async function runHardenedPipeline<T>(
   options: PipelineOptions<T>,
 ): Promise<PipelineResult<T>> {
   const maxRetries = options.maxRetries ?? 4;
-  const timeoutMs = options.timeoutMs ?? 15_000;
+  const attemptTimeoutMs =
+    options.attemptTimeoutMs ?? options.timeoutMs ?? 30_000;
   const errors: string[] = [];
   let lastRaw: ChatCompletionResponse | null = null;
   let attempt = 0;
   let totalLatencyMs = 0;
   let totalTokens = 0;
+  let repairAttempts = 0;
+  let semanticRepromptUsed = false;
 
   if (options.idempotencyKey && options.idempotencyStore) {
     const cached = await options.idempotencyStore.get(options.idempotencyKey);
@@ -150,9 +168,10 @@ export async function runHardenedPipeline<T>(
           errors: [],
           totalLatencyMs: 0,
           totalTokens: 0,
+          repairAttempts: 0,
         };
       } catch {
-        /* ignore corrupt cache */
+        /* ignore */
       }
     }
   }
@@ -160,16 +179,25 @@ export async function runHardenedPipeline<T>(
   const messages = [...request.messages];
 
   for (attempt = 0; attempt <= maxRetries; attempt++) {
+    const repairPass = attempt > 0;
+    if (repairPass) repairAttempts += 1;
+
+    const modelForAttempt =
+      repairPass && options.repairModel
+        ? options.repairModel
+        : request.model;
+
     const req: ChatCompletionRequest = {
       ...request,
+      model: modelForAttempt,
       messages,
     };
     const attemptStart = Date.now();
 
     try {
-      const response = await withTimeout(
+      const response = await withAttemptTimeout(
         (signal) => options.provider.complete(req, signal),
-        timeoutMs,
+        attemptTimeoutMs,
       );
       const latencyMs = Date.now() - attemptStart;
       totalLatencyMs += latencyMs;
@@ -211,6 +239,33 @@ export async function runHardenedPipeline<T>(
       }
 
       if (toolResult.calls.length > 0) {
+        if (options.toolSemanticCheck) {
+          const sem = options.toolSemanticCheck(toolResult.calls);
+          if (!sem.ok && !semanticRepromptUsed && attempt < maxRetries) {
+            semanticRepromptUsed = true;
+            errors.push(sem.error ?? "Tool semantic mismatch");
+            await logAttempt(options, {
+              attempt,
+              model: response.model,
+              latencyMs,
+              response,
+              errorClass: "tool_semantic",
+              event: "validation_error",
+              detail: sem.error,
+            });
+            messages.push({
+              role: "user",
+              content: `${sem.error} Call the correct tool with matching arguments.`,
+            });
+            await sleep(backoffMs(attempt));
+            continue;
+          }
+          if (!sem.ok) {
+            errors.push(sem.error ?? "Tool semantic mismatch");
+            break;
+          }
+        }
+
         await logAttempt(options, {
           attempt,
           model: response.model,
@@ -234,6 +289,7 @@ export async function runHardenedPipeline<T>(
           errors,
           totalLatencyMs,
           totalTokens,
+          repairAttempts,
         };
       }
 
@@ -261,7 +317,7 @@ export async function runHardenedPipeline<T>(
 
       let parsed: unknown;
       try {
-        parsed = JSON.parse(content);
+        parsed = parseModelJson(content);
       } catch {
         errors.push("Invalid JSON in response");
         await logAttempt(options, {
@@ -332,6 +388,7 @@ export async function runHardenedPipeline<T>(
         errors,
         totalLatencyMs,
         totalTokens,
+        repairAttempts,
       };
     } catch (err) {
       const latencyMs = Date.now() - attemptStart;
@@ -341,7 +398,7 @@ export async function runHardenedPipeline<T>(
       const errorClass = classifyError(msg);
       await logAttempt(options, {
         attempt,
-        model: request.model,
+        model: modelForAttempt,
         latencyMs,
         response: lastRaw,
         errorClass,
@@ -349,11 +406,7 @@ export async function runHardenedPipeline<T>(
         detail: msg,
       });
 
-      if (attempt < maxRetries && isRetryable(err)) {
-        await sleep(backoffMs(attempt));
-        continue;
-      }
-      if (attempt < maxRetries) {
+      if (attempt < maxRetries && isRetryableProviderError(err)) {
         await sleep(backoffMs(attempt));
         continue;
       }
@@ -366,7 +419,9 @@ export async function runHardenedPipeline<T>(
     model: request.model,
     latencyMs: 0,
     response: lastRaw,
-    errorClass: errors.length ? classifyError(errors[errors.length - 1]!) : "other",
+    errorClass: errors.length
+      ? classifyError(errors[errors.length - 1]!)
+      : "other",
     event: "pipeline_exhausted",
     finalOutcome: "failure",
     detail: errors,
@@ -380,6 +435,7 @@ export async function runHardenedPipeline<T>(
     errors,
     totalLatencyMs,
     totalTokens,
+    repairAttempts,
   };
 }
 
@@ -404,10 +460,11 @@ export async function runNaiveCompletion(
         errors: [],
         totalLatencyMs: Date.now() - start,
         totalTokens: usageTotals(raw),
+        repairAttempts: 0,
       };
     }
     const content = raw.choices[0]?.message?.content ?? "";
-    const parsed = content ? JSON.parse(content) : null;
+    const parsed = content ? parseModelJson(content) : null;
     return {
       data: parsed,
       raw,
@@ -416,6 +473,7 @@ export async function runNaiveCompletion(
       errors: [],
       totalLatencyMs: Date.now() - start,
       totalTokens: usageTotals(raw),
+      repairAttempts: 0,
     };
   } catch (err) {
     return {
@@ -426,6 +484,7 @@ export async function runNaiveCompletion(
       errors: [err instanceof Error ? err.message : String(err)],
       totalLatencyMs: Date.now() - start,
       totalTokens: 0,
+      repairAttempts: 0,
     };
   }
 }

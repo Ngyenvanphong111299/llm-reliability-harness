@@ -1,9 +1,14 @@
-import type { ChatCompletionProvider, ChatCompletionRequest, ChatCompletionResponse } from "../providers/types.js";
+import type {
+  ChatCompletionProvider,
+  ChatCompletionRequest,
+  ChatCompletionResponse,
+} from "../providers/types.js";
 
 export interface CircuitBreakerOptions {
   failureThreshold: number;
   cooldownMs: number;
   fallback?: ChatCompletionProvider;
+  onFallback?: () => void;
 }
 
 type State = "closed" | "open" | "half_open";
@@ -13,6 +18,7 @@ export class CircuitBreakerProvider implements ChatCompletionProvider {
   private state: State = "closed";
   private failures = 0;
   private openedAt = 0;
+  private fallbackCalls = 0;
 
   constructor(
     private primary: ChatCompletionProvider,
@@ -50,6 +56,8 @@ export class CircuitBreakerProvider implements ChatCompletionProvider {
     this.maybeHalfOpen();
 
     if (this.state === "open" && this.options.fallback) {
+      this.fallbackCalls += 1;
+      this.options.onFallback?.();
       return this.options.fallback.complete(request, signal);
     }
 
@@ -65,5 +73,9 @@ export class CircuitBreakerProvider implements ChatCompletionProvider {
 
   getState(): State {
     return this.state;
+  }
+
+  getFallbackCallCount(): number {
+    return this.fallbackCalls;
   }
 }

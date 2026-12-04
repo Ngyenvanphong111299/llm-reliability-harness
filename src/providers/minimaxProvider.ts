@@ -15,6 +15,24 @@ function getEnv(name: string): string {
   return v;
 }
 
+/** OpenAI-compatible body only — omit unsupported fields like custom metadata. */
+export function toMinimaxRequestBody(
+  request: ChatCompletionRequest,
+  model: string,
+  defaultMaxTokens = 1024,
+): Record<string, unknown> {
+  const body: Record<string, unknown> = {
+    model,
+    messages: request.messages,
+    max_tokens: request.max_tokens ?? defaultMaxTokens,
+  };
+  if (request.tools?.length) body.tools = request.tools;
+  if (request.tool_choice !== undefined) body.tool_choice = request.tool_choice;
+  if (request.temperature !== undefined) body.temperature = request.temperature;
+  if (request.response_format) body.response_format = request.response_format;
+  return body;
+}
+
 export class MinimaxProvider implements ChatCompletionProvider {
   readonly name = "minimax";
 
@@ -32,7 +50,7 @@ export class MinimaxProvider implements ChatCompletionProvider {
         "Content-Type": "application/json",
         Authorization: `Bearer ${apiKey}`,
       },
-      body: JSON.stringify({ ...request, model }),
+      body: JSON.stringify(toMinimaxRequestBody(request, model)),
       signal,
     });
 

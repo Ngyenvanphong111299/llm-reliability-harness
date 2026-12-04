@@ -3,33 +3,57 @@ import {
   wrapWithFaults,
   type FaultInjectorOptions,
 } from "../providers/faultInjector.js";
+import { FaultSession } from "../providers/faultSession.js";
 import { CircuitBreakerProvider } from "./circuitBreaker.js";
 import { InMemoryIdempotencyStore } from "./idempotency.js";
 
 export interface EvalStackOptions extends FaultInjectorOptions {
-  /** Trip breaker after this many consecutive provider failures. */
   circuitFailureThreshold?: number;
   circuitCooldownMs?: number;
   enableCircuitBreaker?: boolean;
+  onCircuitFallback?: () => void;
 }
 
-/** Fault injection + optional circuit-breaker fallback to the clean base provider. */
+export interface EvalProviderStack {
+  provider: ChatCompletionProvider;
+  idempotency: InMemoryIdempotencyStore;
+  faultSession: FaultSession;
+  circuitBreaker?: CircuitBreakerProvider;
+}
+
+/**
+ * Builds fault injection (shared session) and optional circuit breaker.
+ * Fallback uses the same fault-wrapped provider — never a clean bypass.
+ */
 export function buildEvalProviderStack(
   base: ChatCompletionProvider,
   options: EvalStackOptions,
-): { provider: ChatCompletionProvider; idempotency: InMemoryIdempotencyStore } {
+): EvalProviderStack {
   const idempotency = new InMemoryIdempotencyStore();
-  const faulted = wrapWithFaults(base, options);
+  const faultSession =
+    options.session ??
+    new FaultSession(options.seed ?? 42, options.rates);
 
-  if (options.enableCircuitBreaker === false) {
-    return { provider: faulted, idempotency };
-  }
-
-  const provider = new CircuitBreakerProvider(faulted, {
-    failureThreshold: options.circuitFailureThreshold ?? 4,
-    cooldownMs: options.circuitCooldownMs ?? 2_000,
-    fallback: base,
+  const faulted = wrapWithFaults(base, {
+    ...options,
+    session: faultSession,
   });
 
-  return { provider, idempotency };
+  if (options.enableCircuitBreaker === false) {
+    return { provider: faulted, idempotency, faultSession };
+  }
+
+  const circuitBreaker = new CircuitBreakerProvider(faulted, {
+    failureThreshold: options.circuitFailureThreshold ?? 4,
+    cooldownMs: options.circuitCooldownMs ?? 2_000,
+    fallback: faulted,
+    onFallback: options.onCircuitFallback,
+  });
+
+  return {
+    provider: circuitBreaker,
+    idempotency,
+    faultSession,
+    circuitBreaker,
+  };
 }
