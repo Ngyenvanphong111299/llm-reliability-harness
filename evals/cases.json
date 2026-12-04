@@ -1,0 +1,452 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "prod-001",
+      "task": "product_extraction",
+      "prompt": "Extract product SKU: PROD-0 price: $10.00 product: \"Widget 0\"",
+      "expect_keys": [
+        "sku",
+        "name",
+        "price_usd",
+        "category",
+        "in_stock"
+      ]
+    },
+    {
+      "id": "prod-002",
+      "task": "product_extraction",
+      "prompt": "Extract product SKU: PROD-1 price: $12.00 product: \"Widget 1\"",
+      "expect_keys": [
+        "sku",
+        "name",
+        "price_usd",
+        "category",
+        "in_stock"
+      ]
+    },
+    {
+      "id": "prod-003",
+      "task": "product_extraction",
+      "prompt": "Extract product SKU: PROD-2 price: $14.00 product: \"Widget 2\"",
+      "expect_keys": [
+        "sku",
+        "name",
+        "price_usd",
+        "category",
+        "in_stock"
+      ]
+    },
+    {
+      "id": "prod-004",
+      "task": "product_extraction",
+      "prompt": "Extract product SKU: PROD-3 price: $16.00 product: \"Widget 3\"",
+      "expect_keys": [
+        "sku",
+        "name",
+        "price_usd",
+        "category",
+        "in_stock"
+      ]
+    },
+    {
+      "id": "prod-005",
+      "task": "product_extraction",
+      "prompt": "Extract product SKU: PROD-4 price: $18.00 product: \"Widget 4\"",
+      "expect_keys": [
+        "sku",
+        "name",
+        "price_usd",
+        "category",
+        "in_stock"
+      ]
+    },
+    {
+      "id": "prod-006",
+      "task": "product_extraction",
+      "prompt": "Extract product SKU: PROD-5 price: $20.00 product: \"Widget 5\"",
+      "expect_keys": [
+        "sku",
+        "name",
+        "price_usd",
+        "category",
+        "in_stock"
+      ]
+    },
+    {
+      "id": "prod-007",
+      "task": "product_extraction",
+      "prompt": "Extract product SKU: PROD-6 price: $22.00 product: \"Widget 6\"",
+      "expect_keys": [
+        "sku",
+        "name",
+        "price_usd",
+        "category",
+        "in_stock"
+      ]
+    },
+    {
+      "id": "prod-008",
+      "task": "product_extraction",
+      "prompt": "Extract product SKU: PROD-7 price: $24.00 product: \"Widget 7\"",
+      "expect_keys": [
+        "sku",
+        "name",
+        "price_usd",
+        "category",
+        "in_stock"
+      ]
+    },
+    {
+      "id": "prod-009",
+      "task": "product_extraction",
+      "prompt": "Extract product SKU: PROD-8 price: $26.00 product: \"Widget 8\"",
+      "expect_keys": [
+        "sku",
+        "name",
+        "price_usd",
+        "category",
+        "in_stock"
+      ]
+    },
+    {
+      "id": "prod-010",
+      "task": "product_extraction",
+      "prompt": "Extract product SKU: PROD-9 price: $28.00 product: \"Widget 9\"",
+      "expect_keys": [
+        "sku",
+        "name",
+        "price_usd",
+        "category",
+        "in_stock"
+      ]
+    },
+    {
+      "id": "prod-011",
+      "task": "product_extraction",
+      "prompt": "Extract product SKU: PROD-10 price: $30.00 product: \"Widget 10\"",
+      "expect_keys": [
+        "sku",
+        "name",
+        "price_usd",
+        "category",
+        "in_stock"
+      ]
+    },
+    {
+      "id": "prod-012",
+      "task": "product_extraction",
+      "prompt": "Extract product SKU: PROD-11 price: $32.00 product: \"Widget 11\"",
+      "expect_keys": [
+        "sku",
+        "name",
+        "price_usd",
+        "category",
+        "in_stock"
+      ]
+    },
+    {
+      "id": "prod-013",
+      "task": "product_extraction",
+      "prompt": "Extract product SKU: PROD-12 price: $34.00 product: \"Widget 12\"",
+      "expect_keys": [
+        "sku",
+        "name",
+        "price_usd",
+        "category",
+        "in_stock"
+      ]
+    },
+    {
+      "id": "prod-014",
+      "task": "product_extraction",
+      "prompt": "Extract product SKU: PROD-13 price: $36.00 product: \"Widget 13\"",
+      "expect_keys": [
+        "sku",
+        "name",
+        "price_usd",
+        "category",
+        "in_stock"
+      ]
+    },
+    {
+      "id": "prod-015",
+      "task": "product_extraction",
+      "prompt": "Extract product SKU: PROD-14 price: $38.00 product: \"Widget 14\"",
+      "expect_keys": [
+        "sku",
+        "name",
+        "price_usd",
+        "category",
+        "in_stock"
+      ]
+    },
+    {
+      "id": "lead-016",
+      "task": "lead_research",
+      "prompt": "Research company: \"Corp 0\" domain: corp0.example",
+      "expect_keys": [
+        "company_name",
+        "domain",
+        "industry",
+        "employee_range",
+        "confidence",
+        "sources"
+      ]
+    },
+    {
+      "id": "lead-017",
+      "task": "lead_research",
+      "prompt": "Research company: \"Corp 1\" domain: corp1.example",
+      "expect_keys": [
+        "company_name",
+        "domain",
+        "industry",
+        "employee_range",
+        "confidence",
+        "sources"
+      ]
+    },
+    {
+      "id": "lead-018",
+      "task": "lead_research",
+      "prompt": "Research company: \"Corp 2\" domain: corp2.example",
+      "expect_keys": [
+        "company_name",
+        "domain",
+        "industry",
+        "employee_range",
+        "confidence",
+        "sources"
+      ]
+    },
+    {
+      "id": "lead-019",
+      "task": "lead_research",
+      "prompt": "Research company: \"Corp 3\" domain: corp3.example",
+      "expect_keys": [
+        "company_name",
+        "domain",
+        "industry",
+        "employee_range",
+        "confidence",
+        "sources"
+      ]
+    },
+    {
+      "id": "lead-020",
+      "task": "lead_research",
+      "prompt": "Research company: \"Corp 4\" domain: corp4.example",
+      "expect_keys": [
+        "company_name",
+        "domain",
+        "industry",
+        "employee_range",
+        "confidence",
+        "sources"
+      ]
+    },
+    {
+      "id": "lead-021",
+      "task": "lead_research",
+      "prompt": "Research company: \"Corp 5\" domain: corp5.example",
+      "expect_keys": [
+        "company_name",
+        "domain",
+        "industry",
+        "employee_range",
+        "confidence",
+        "sources"
+      ]
+    },
+    {
+      "id": "lead-022",
+      "task": "lead_research",
+      "prompt": "Research company: \"Corp 6\" domain: corp6.example",
+      "expect_keys": [
+        "company_name",
+        "domain",
+        "industry",
+        "employee_range",
+        "confidence",
+        "sources"
+      ]
+    },
+    {
+      "id": "lead-023",
+      "task": "lead_research",
+      "prompt": "Research company: \"Corp 7\" domain: corp7.example",
+      "expect_keys": [
+        "company_name",
+        "domain",
+        "industry",
+        "employee_range",
+        "confidence",
+        "sources"
+      ]
+    },
+    {
+      "id": "lead-024",
+      "task": "lead_research",
+      "prompt": "Research company: \"Corp 8\" domain: corp8.example",
+      "expect_keys": [
+        "company_name",
+        "domain",
+        "industry",
+        "employee_range",
+        "confidence",
+        "sources"
+      ]
+    },
+    {
+      "id": "lead-025",
+      "task": "lead_research",
+      "prompt": "Research company: \"Corp 9\" domain: corp9.example",
+      "expect_keys": [
+        "company_name",
+        "domain",
+        "industry",
+        "employee_range",
+        "confidence",
+        "sources"
+      ]
+    },
+    {
+      "id": "lead-026",
+      "task": "lead_research",
+      "prompt": "Research company: \"Corp 10\" domain: corp10.example",
+      "expect_keys": [
+        "company_name",
+        "domain",
+        "industry",
+        "employee_range",
+        "confidence",
+        "sources"
+      ]
+    },
+    {
+      "id": "lead-027",
+      "task": "lead_research",
+      "prompt": "Research company: \"Corp 11\" domain: corp11.example",
+      "expect_keys": [
+        "company_name",
+        "domain",
+        "industry",
+        "employee_range",
+        "confidence",
+        "sources"
+      ]
+    },
+    {
+      "id": "lead-028",
+      "task": "lead_research",
+      "prompt": "Research company: \"Corp 12\" domain: corp12.example",
+      "expect_keys": [
+        "company_name",
+        "domain",
+        "industry",
+        "employee_range",
+        "confidence",
+        "sources"
+      ]
+    },
+    {
+      "id": "lead-029",
+      "task": "lead_research",
+      "prompt": "Research company: \"Corp 13\" domain: corp13.example",
+      "expect_keys": [
+        "company_name",
+        "domain",
+        "industry",
+        "employee_range",
+        "confidence",
+        "sources"
+      ]
+    },
+    {
+      "id": "lead-030",
+      "task": "lead_research",
+      "prompt": "Research company: \"Corp 14\" domain: corp14.example",
+      "expect_keys": [
+        "company_name",
+        "domain",
+        "industry",
+        "employee_range",
+        "confidence",
+        "sources"
+      ]
+    },
+    {
+      "id": "tool-031",
+      "task": "agent_tools",
+      "prompt": "Search catalog for bolts",
+      "tool": "search_catalog"
+    },
+    {
+      "id": "tool-032",
+      "task": "agent_tools",
+      "prompt": "Draft email to lead@example.com about demo",
+      "tool": "create_draft_email"
+    },
+    {
+      "id": "tool-033",
+      "task": "agent_tools",
+      "prompt": "Search catalog for bolts",
+      "tool": "search_catalog"
+    },
+    {
+      "id": "tool-034",
+      "task": "agent_tools",
+      "prompt": "Draft email to lead@example.com about demo",
+      "tool": "create_draft_email"
+    },
+    {
+      "id": "tool-035",
+      "task": "agent_tools",
+      "prompt": "Search catalog for bolts",
+      "tool": "search_catalog"
+    },
+    {
+      "id": "tool-036",
+      "task": "agent_tools",
+      "prompt": "Draft email to lead@example.com about demo",
+      "tool": "create_draft_email"
+    },
+    {
+      "id": "tool-037",
+      "task": "agent_tools",
+      "prompt": "Search catalog for bolts",
+      "tool": "search_catalog"
+    },
+    {
+      "id": "tool-038",
+      "task": "agent_tools",
+      "prompt": "Draft email to lead@example.com about demo",
+      "tool": "create_draft_email"
+    },
+    {
+      "id": "tool-039",
+      "task": "agent_tools",
+      "prompt": "Search catalog for bolts",
+      "tool": "search_catalog"
+    },
+    {
+      "id": "tool-040",
+      "task": "agent_tools",
+      "prompt": "Draft email to lead@example.com about demo",
+      "tool": "create_draft_email"
+    },
+    {
+      "id": "tool-041",
+      "task": "agent_tools",
+      "prompt": "Search catalog for bolts",
+      "tool": "search_catalog"
+    },
+    {
+      "id": "tool-042",
+      "task": "agent_tools",
+      "prompt": "Draft email to lead@example.com about demo",
+      "tool": "create_draft_email"
+    }
+  ]
+}
