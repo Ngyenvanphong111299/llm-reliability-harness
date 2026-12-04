@@ -121,6 +121,74 @@ describe("fault injector", () => {
     );
   });
 
+  it("injects partial_json", async () => {
+    const faulty = wrapWithFaults(mockProvider, {
+      rates: { partial_json: 1 },
+      seed: 8,
+    });
+    const res = await faulty.complete(
+      buildProductExtractionRequest(prompt, "mock"),
+    );
+    expect(() => JSON.parse(res.choices[0]!.message.content!)).toThrow();
+  });
+
+  it("injects slow_response", async () => {
+    const faulty = wrapWithFaults(mockProvider, {
+      rates: { slow_response: 1 },
+      seed: 9,
+      slowResponseMs: 30,
+    });
+    const start = Date.now();
+    await faulty.complete(buildProductExtractionRequest(prompt, "mock"));
+    expect(Date.now() - start).toBeGreaterThanOrEqual(25);
+  });
+
+  it("injects timeout fault", async () => {
+    const faulty = wrapWithFaults(mockProvider, {
+      rates: { timeout: 1 },
+      seed: 10,
+      timeoutMs: 50,
+    });
+    await expect(
+      faulty.complete(buildProductExtractionRequest(prompt, "mock")),
+    ).rejects.toMatchObject({ code: "TIMEOUT" });
+  });
+
+  it("recovers from partial_json with hardened pipeline", async () => {
+    let calls = 0;
+    const flaky = {
+      name: "partial-json-mock",
+      async complete(req: Parameters<typeof mockProvider.complete>[0]) {
+        calls += 1;
+        if (calls === 1) {
+          const base = await mockProvider.complete(req);
+          return {
+            ...base,
+            choices: [
+              {
+                ...base.choices[0]!,
+                message: {
+                  role: "assistant" as const,
+                  content: '{"sku": "P1"',
+                },
+              },
+            ],
+          };
+        }
+        return mockProvider.complete(req);
+      },
+    };
+    const result = await runHardenedPipeline(
+      buildProductExtractionRequest(prompt, "mock"),
+      {
+        provider: flaky,
+        schema: productExtractionSchema,
+        maxRetries: 3,
+      },
+    );
+    expect(result.success).toBe(true);
+  });
+
   it("injects malformed_tool_call", async () => {
     const faulty = wrapWithFaults(mockProvider, {
       rates: { malformed_tool_call: 1 },
